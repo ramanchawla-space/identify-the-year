@@ -77,10 +77,11 @@ def process_clip(src, out, poster, start, length=CLIP_SECONDS):
     return True
 
 # ---- resolve all Commons titles to URLs in batches ----
+CATS = {'world', 'aus', 'tech', 'ent', 'sport', 'science', 'space', 'royal', 'disaster', 'money'}
 items = []
 for ri, r in enumerate(ROUNDS, 1):
     assert len(r['m']) == 4, ri
-    assert sorted(m[0] for m in r['m']) == sorted(['world', 'aus', 'tech', 'ent']), ri
+    assert all(m[0] in CATS for m in r['m']), ri   # any mix of categories
     for k, m in enumerate(r['m'], 1):
         items.append((ri, k, m))
 need = sorted({resolve(m[1]) for _, _, m in items if not m[1].startswith('local:')})

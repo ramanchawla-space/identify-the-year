@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
+  :root{--page:1280px;
     --paper:#f3ecdc; --paper2:#e9dfc8; --card:#fbf7ee; --ink:#1d1b18; --ink2:#4a443b;
     --muted:#8a7f6c; --rule:#cbbd9f; --red:#c0392b; --red2:#e0533f; --teal:#1f6f78;
     --gold:#c9962e; --good:#2e7d4f; --shadow:0 8px 24px rgba(60,45,20,.18);
@@ -29,7 +29,7 @@
   /* ---------- Masthead + scorecard ---------- */
   #scorecard{position:sticky;top:0;z-index:50;background:rgba(243,236,220,.96);
     backdrop-filter:blur(6px);border-bottom:3px double var(--ink);box-shadow:0 4px 18px rgba(60,45,20,.12)}
-  .sc-inner{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .sc-inner{max-width:var(--page);margin:0 auto;padding:10px 20px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
   .brand{margin-right:auto;padding-top:2px;line-height:1}
   .brand .t{font-family:"Playfair Display",serif;font-weight:900;font-size:1.45rem;letter-spacing:-.01em;white-space:nowrap}
   .brand .t span{color:var(--red)}
@@ -65,7 +65,7 @@
   #scorecard.tally-mode .sc-label{display:block}
 
   /* ---------- Stage ---------- */
-  #stage{max-width:1180px;margin:14px auto;padding:0 20px 96px}
+  #stage{max-width:var(--page);margin:14px auto;padding:0 20px 96px}
   .slide{display:none;animation:fade .35s ease}
   .slide.active{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -117,8 +117,9 @@
   .clip.locked::after{content:"Clue hidden — press 📰 Next Clue";color:var(--muted);font-family:Inter,sans-serif;font-size:.85rem}
   .clip.locked span:not(.n){display:none}
   .cat{display:inline-block;font-family:Inter,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-right:8px;vertical-align:2px;color:#fff}
-  .cat-world{background:var(--teal)}.cat-aus{background:#1a7a3a}.cat-tech{background:#3b4a8c}.cat-ent{background:#9a3a7a}.cat-riddle{background:#b07d12}
-  .clip.riddle{grid-column:1/-1;background:#fff4d6;border-left-color:var(--gold)}
+  .cat-world{background:var(--teal)}.cat-aus{background:#1a7a3a}.cat-tech{background:#3b4a8c}.cat-ent{background:#9a3a7a}.cat-sport{background:#b5541c}.cat-science{background:#2f7d74}.cat-space{background:#24345e}.cat-royal{background:#6b3fa0}.cat-disaster{background:#8a2f2f}.cat-money{background:#3d6b2a}.cat-riddle{background:#b07d12}
+  .clip.riddle{grid-column:1/-1;background:#fff4d6;border-left-color:var(--gold);align-items:center}
+  .clip.riddle .sticks{height:40px;width:auto;margin-left:auto;flex:none}
   .clip.fresh{animation:stamp .4s ease}
   .clip .match{display:none;margin-left:8px;font-family:Inter,sans-serif;font-size:.78rem;font-weight:800;color:var(--red);white-space:nowrap}
   .clip .match .cat{margin:0 0 0 4px}
@@ -143,6 +144,23 @@
     transform:rotate(-6deg);line-height:1;flex:none;animation:slam .45s cubic-bezier(.2,1.6,.4,1)}
   @keyframes slam{from{transform:rotate(-6deg) scale(2.2);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
   .answerbox p{margin:0;font-size:1rem;line-height:1.45}
+  /* countdown drama */
+  .timer.warn .dial b{animation:tickpop 1s infinite}
+  @keyframes tickpop{0%{transform:scale(1.35)}30%{transform:scale(1)}}
+  .slide.urgent .sheet{box-shadow:var(--shadow),inset 0 0 0 3px rgba(192,57,43,.55);animation:urgent 1s infinite}
+  @keyframes urgent{50%{box-shadow:var(--shadow),inset 0 0 0 3px rgba(192,57,43,.12)}}
+  .slide.timesup .sheet{animation:shake .5s}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:95}
+  .sbtn.mute{width:auto;border-radius:3px;padding:0 6px;height:20px;font-size:.8rem;background:transparent;border-color:var(--rule)}
+  /* live leaderboard */
+  .player .moved{font-size:.62rem;font-weight:800;color:var(--teal);margin-left:2px;animation:movedfade 2.2s forwards}
+  .player .moved.down{color:var(--red)}
+  @keyframes movedfade{0%,60%{opacity:1}100%{opacity:0}}
+  .score.pop{animation:scorepop .5s}
+  @keyframes scorepop{0%{transform:scale(1.9);color:var(--teal)}100%{transform:none}}
+  .score.pop.neg{animation-name:scoredrop}
+  @keyframes scoredrop{0%{transform:scale(.6);color:var(--red)}100%{transform:none}}
 
   /* intro */
   .intro{text-align:center}
@@ -157,7 +175,7 @@
   .intro .foot{font-family:"Special Elite",monospace;color:var(--muted);margin-top:14px;font-size:.85rem}
 
   /* nav */
-  #nav{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:8px max(20px,calc((100vw - 1180px)/2 + 20px));display:flex;align-items:center;justify-content:space-between;gap:12px;
+  #nav{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:8px max(20px,calc((100vw - var(--page))/2 + 20px));display:flex;align-items:center;justify-content:space-between;gap:12px;
     background:rgba(243,236,220,.96);backdrop-filter:blur(6px);border-top:3px double var(--ink);box-shadow:0 -4px 18px rgba(60,45,20,.12)}
   .navbtn{cursor:pointer;background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:9px 20px;font-weight:700;box-shadow:2px 2px 0 var(--ink)}
   .navbtn:disabled{opacity:.35;cursor:not-allowed}
@@ -204,7 +222,7 @@
   <div class="sc-inner">
     <div class="brand"><div class="t">Identify the <span>Year</span></div><div class="s">The Team Time-Machine Quiz</div></div>
     <div class="board">
-      <div class="board-head"><span class="board-title">Score Card</span><span class="board-count" id="pcount"></span><button class="pbtn" id="addPlayer">＋ Add Player</button></div>
+      <div class="board-head"><span class="board-title">Score Card</span><span class="board-count" id="pcount"></span><button class="sbtn mute" id="muteBtn" title="Sound effects on/off">🔊</button><button class="pbtn" id="addPlayer">＋ Add Player</button></div>
       <div class="players" id="players"></div>
     </div>
     <div class="sc-label">Score Card</div>
@@ -212,6 +230,7 @@
 </div>
 
 <div id="stage"></div>
+<canvas id="confetti"></canvas>
 
 <div id="nav">
   <button class="navbtn" id="prevBtn">‹ Prev</button>
@@ -225,7 +244,7 @@
 /* =========================================================================
    QUESTIONS — every year is between 1990 and 2026.
    y: answer year · m: media clues (img / gif / video) · c: headline clues
-   h: hint (the year's biggest headline, not in any clue) · r: maths riddle (clue 5) · e: answer explanation
+   h: hint (the year's biggest headline, not in any clue) · r: wrong matchstick sum (clue 5) · e: answer explanation
    ========================================================================= */
 const GAME = /*__DATA__*/[];
 
@@ -255,9 +274,25 @@ const stage=document.getElementById('stage'), dotsWrap=document.getElementById('
 let current=-1, timerId=null;
 const revealed = GAME.map(()=>false);      // answer shown?
 // All clues are shown from the start: clue N describes Exhibit N.
-const CATS={world:['🌍','World'],aus:['🇦🇺','Australia'],tech:['💻','Tech'],ent:['🎬','Entertainment']};
+const CATS={world:['🌍','World'],aus:['🇦🇺','Australia'],tech:['💻','Tech & IT'],ent:['🎬','Entertainment'],sport:['🏆','Sport'],science:['🔬','Science'],space:['🚀','Space'],royal:['👑','Royals'],disaster:['🌪','Disaster'],money:['📈','Markets']};
 const catTag=c=>CATS[c]?`<span class="cat cat-${c}">${CATS[c][0]} ${CATS[c][1]}</span>`:'';
 const esc = s => String(s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+
+// Clue 5: draw a sum like 45x44+39=2018 as matchsticks (seven-segment digits).
+const SEGXY=[[3,1,17,1],[19,3,19,17],[19,21,19,35],[3,37,17,37],[1,21,1,35],[1,3,1,17],[3,19,17,19]];
+const DIG={0:[0,1,2,3,4,5],1:[1,2],2:[0,1,6,4,3],3:[0,1,6,2,3],4:[5,6,1,2],5:[0,5,6,2,3],6:[0,5,6,4,3,2],7:[0,1,2],8:[0,1,2,3,4,5,6],9:[0,1,2,3,5,6]};
+const OPXY={'+':[[2,19,18,19],[10,11,10,27]],'-':[[2,19,18,19]],'x':[[4,12,16,26],[16,12,4,26]],'=':[[2,14,18,14],[2,24,18,24]]};
+function matchSVG(s){
+  let x=2, out='';
+  const stick=(l,dx)=>`<line x1="${l[0]+dx}" y1="${l[1]}" x2="${l[2]+dx}" y2="${l[3]}" stroke="#d9a55b" stroke-width="3" stroke-linecap="round"/><circle cx="${l[2]+dx}" cy="${l[3]}" r="2.6" fill="#c0392b"/>`;
+  for(const ch of s){
+    const lines = ch in DIG ? DIG[ch].map(k=>SEGXY[k]) : (OPXY[ch]||[]);
+    const one = ch==='1';                       // a lone "1" sits snug against its neighbours
+    out += lines.map(l=>stick(l,one?x-12:x)).join('');
+    x += one ? 15 : ch in DIG ? 27 : 25;
+  }
+  return `<svg class="sticks" viewBox="0 -2 ${x} 42" role="img" aria-label="Matchstick sum">${out}</svg>`;
+}
 
 function mediaHTML(m, k){
   const badge = m.t==='video' ? '<span class="badge">🔊 Sound clip</span><div class="play"><span>▶ Click to play with sound</span></div>' : m.t==='gif' ? '<span class="badge">GIF</span>' : '';
@@ -274,12 +309,12 @@ function buildSlides(){
     <div class="sheet intro">
       <div class="kicker">★ Special Edition · 1990 – 2026 ★</div>
       <h1>Identify the <span>Year</span></h1>
-      <p class="lead">Every round is a page torn from history, with plenty from home in Australia. Study the photos, clips and clues, then shout out the <b>year</b> it all happened. Everything is from <b>1990 to 2026</b>, so you lived through all of it!</p>
+      <p class="lead">Every round is a page torn from history. Study the photos, clips and clues, then shout out the <b>year</b> it all happened. Everything is from <b>1990 to 2026</b>, so you lived through all of it!</p>
       <ul class="rules">
         <li><b>👆 Add players first:</b> use <b>＋ Add Player</b> on the score card above and type each name. Any number of players fits.</li>
-        <li><b>🗞 Four desks per round:</b> 🌍 World, 🇦🇺 Australia, 💻 Tech and 🎬 Entertainment news.</li>
-        <li><b>📷 Exhibits:</b> each round has four numbered exhibits, including a 🔊 video clip with sound. Click any exhibit to enlarge or play it (turn your speakers up!).</li>
-        <li><b>📰 Clues:</b> all five clues are on show from the start. Clue 1 goes with Exhibit 1, clue 2 with Exhibit 2, and so on. <b>Clue 5</b> has no exhibit: it's a 🧮 maths riddle that works out to the year.</li>
+        <li><b>🗞 Top headlines only:</b> world news, tech &amp; IT, sport, science and entertainment that made front pages around the globe.</li>
+        <li><b>📷 Exhibits:</b> each round has four numbered exhibits, some with a 🔊 video clip. Click any exhibit to enlarge or play it (turn your speakers up!).</li>
+        <li><b>📰 Clues:</b> all five clues are on show from the start. Clue 1 goes with Exhibit 1, clue 2 with Exhibit 2, and so on. <b>Clue 5</b> has no exhibit: it's a 🔥 matchstick puzzle. Move one match to fix the sum, and the answer is the year.</li>
         <li><b>⏱ ${TIMER_SECONDS} seconds</b> per round. The timer starts when the round appears.</li>
         <li><b>💡 Hint</b> reveals the year's biggest headline, a story that isn't in any of the clues. <b>🗓 Reveal Year</b> stamps the answer, and tells the story behind it.</li>
         <li><b>Scoring:</b> the host gives points with the small + and − next to each name. Suggestion: 3 pts for the exact year (2 if you used the hint), 1 pt for ±1 year.</li>
@@ -303,7 +338,7 @@ function buildSlides(){
         <h2 class="qtitle">What <em>year</em> was this?</h2>
         <p class="qsub">Each numbered clue matches the exhibit with the same number. Everything happened in the same year.</p>
         <div class="wall" style="--n:${n}">${q.m.map(mediaHTML).join('')}</div>
-        <div class="clips">${q.c.map((c,k)=>`<div class="clip" data-clip="${k}"><span class="n">${k+1}</span><span>${catTag((q.m[k]||{}).cat)}${esc(c)}</span></div>`).join('')}<div class="clip riddle" data-clip="${q.c.length}"><span class="n">${q.c.length+1}</span><span><span class="cat cat-riddle">🧮 Maths riddle</span>${esc(q.r)}</span></div></div>
+        <div class="clips">${q.c.map((c,k)=>`<div class="clip" data-clip="${k}"><span class="n">${k+1}</span><span>${catTag((q.m[k]||{}).cat)}${esc(c)}</span></div>`).join('')}<div class="clip riddle" data-clip="${q.c.length}"><span class="n">${q.c.length+1}</span><span><span class="cat cat-riddle">🔥 Matchstick puzzle</span>Move <b>one</b> matchstick to make this sum correct. The corrected answer is the year.</span>${matchSVG(q.r)}</div></div>
         <div class="actions">
           <button class="act hint" data-a="hint">💡 Hint</button>
           <button class="act answer" data-a="answer">🗓 Reveal Year</button>
@@ -349,6 +384,8 @@ function revealAnswer(i){
   s.querySelector('[data-ans]').classList.add('show');
   revealed[i]=true; stopTimer(); markDots();
   const fb=s.querySelector('[data-fb]'); fb.textContent='';
+  s.classList.remove('urgent','timesup');
+  sfx.stamp(); setTimeout(sfx.fanfare,250); setTimeout(()=>confetti(s.querySelector('.stampyear')),120);
 }
 function openLightbox(p){
   const media=p.querySelector('img,video'); if(!media) return;
@@ -376,17 +413,21 @@ function markDots(){
 }
 
 /* ---------- timer ---------- */
-function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } stage.querySelectorAll('.slide.urgent').forEach(x=>x.classList.remove('urgent')); }
 function startTimer(i){
   stopTimer();
   const s=slideEl(i), wrap=s.querySelector('[data-timer]'), dial=wrap.querySelector('.dial'), num=dial.querySelector('b'), fb=s.querySelector('[data-fb]');
   let left=TIMER_SECONDS;
   const paint=()=>{ num.textContent=left; dial.style.setProperty('--p', left/TIMER_SECONDS*100);
-    wrap.classList.toggle('warn',left<=10&&left>0); wrap.classList.toggle('done',left<=0); };
+    wrap.classList.toggle('warn',left<=10&&left>0); wrap.classList.toggle('done',left<=0);
+    s.classList.toggle('urgent',left<=10&&left>0&&!revealed[i]); };
+  s.classList.remove('timesup');
   fb.textContent='';
   if(revealed[i]){ left=0; paint(); wrap.classList.remove('done'); return; }
   paint();
-  timerId=setInterval(()=>{ left--; paint(); if(left<=0){ stopTimer(); fb.textContent="⏱ Time's up! Lock in your answers."; } },1000);
+  timerId=setInterval(()=>{ left--; paint();
+    if(left>0 && left<=10) sfx.tick(left);
+    if(left<=0){ stopTimer(); sfx.buzzer(); s.classList.add('timesup'); fb.textContent="⏱ Time's up! Lock in your answers."; } },1000);
 }
 
 /* ---------- navigation ---------- */
@@ -402,7 +443,7 @@ function showSlide(i){
   nextBtn.textContent= i===GAME.length-1 ? 'Final Scores ›' : isTally ? 'Done' : 'Next ›';
   progress.textContent= isIntro ? 'Instructions' : isTally ? 'Final Scores' : `Round ${i+1} / ${GAME.length}`;
   document.getElementById('scorecard').classList.toggle('tally-mode',isTally);
-  if(isTally) renderTally();
+  if(isTally){ renderTally(); setTimeout(()=>{ sfx.fanfare(); confetti(document.getElementById('winnerName')); }, 300+players.length*180); }
   if(i>=0 && i<GAME.length) startTimer(i);
   markDots();
   window.scrollTo({top:0});
@@ -421,16 +462,62 @@ document.addEventListener('keydown',e=>{
   }
 });
 
+/* ---------- sound effects (synthesised, no files) + confetti ---------- */
+let muted=false; try{ muted=localStorage.getItem('ity-muted')==='1'; }catch(e){}
+let actx=null;
+function ac(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } if(actx.state==='suspended') actx.resume(); return actx; }
+document.addEventListener('pointerdown',()=>ac(),{once:true});
+function tone(f,dur,type='sine',vol=.2,when=0,slideTo){
+  if(muted) return; const c=ac(); if(!c) return;
+  const t=c.currentTime+when, o=c.createOscillator(), g=c.createGain();
+  o.type=type; o.frequency.setValueAtTime(f,t); if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+.05);
+}
+const sfx={
+  tick:left=>{ tone(left<=3?1400:900,.05,'square',left<=3?.09:.05); if(left<=3) tone(left<=3?700:450,.08,'sine',.12,.0); },
+  buzzer:()=>{ tone(150,.9,'sawtooth',.13,0,90); tone(155,.9,'square',.06,0,92); },
+  stamp:()=>{ tone(120,.25,'sine',.55,0,45); tone(2400,.05,'triangle',.05); },
+  fanfare:()=>{ [[523,0],[659,.11],[784,.22],[1047,.33]].forEach(([f,w])=>tone(f,.18,'triangle',.16,w)); tone(1047,.8,'triangle',.14,.45); tone(784,.8,'sine',.08,.45); tone(1319,.8,'sine',.06,.45); },
+  point:()=>{ tone(880,.08,'triangle',.12); tone(1320,.12,'triangle',.1,.07); },
+};
+const muteBtn=document.getElementById('muteBtn');
+function paintMute(){ muteBtn.textContent=muted?'🔇':'🔊'; muteBtn.title=muted?'Sound effects off':'Sound effects on'; }
+muteBtn.onclick=()=>{ muted=!muted; try{ localStorage.setItem('ity-muted',muted?'1':'0'); }catch(e){} paintMute(); if(!muted) sfx.point(); };
+paintMute();
+
+const cv=document.getElementById('confetti'), cx=cv.getContext('2d'); let bits=[], confRAF=null;
+function confetti(from){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  const r=from?from.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0}, ox=r.left+r.width/2, oy=r.top+r.height/2;
+  const cols=['#c0392b','#c9a227','#1f6f78','#2b2118','#e67e22','#ffffff'];
+  for(let n=0;n<180;n++){ const a=Math.random()*Math.PI*2, v=4+Math.random()*9;
+    bits.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,w:5+Math.random()*6,h:3+Math.random()*4,rot:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[n%cols.length],life:0}); }
+  if(!confRAF) confRAF=requestAnimationFrame(confStep);
+}
+function confStep(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  bits=bits.filter(b=>b.life<170 && b.y<innerHeight+30);
+  for(const b of bits){ b.life++; b.vy+=.28; b.vx*=.985; b.x+=b.vx; b.y+=b.vy; b.rot+=b.vr;
+    cx.save(); cx.translate(b.x,b.y); cx.rotate(b.rot); cx.globalAlpha=Math.min(1,(170-b.life)/40); cx.fillStyle=b.c; cx.fillRect(-b.w/2,-b.h/2,b.w,b.h); cx.restore(); }
+  confRAF=bits.length?requestAnimationFrame(confStep):(cx.clearRect(0,0,innerWidth,innerHeight),null);
+}
+
 /* ---------- scorecard (saved in this browser) ---------- */
 let players;
 try{ players=JSON.parse(localStorage.getItem('ity-players')) }catch(e){}
 if(!Array.isArray(players)||!players.length) players=[{name:'',score:0},{name:'',score:0}];
 function save(){ try{ localStorage.setItem('ity-players',JSON.stringify(players)); }catch(e){} }
 const playersEl=document.getElementById('players');
-function renderPlayers(){
+/* Live leaderboard: rows are kept in score order and slide (FLIP) to their new places when scores change. */
+function rankOrder(){ return players.map((p,i)=>i).sort((a,b)=>players[b].score-players[a].score || a-b); }
+function renderPlayers(changed, delta){
   const max=Math.max(...players.map(p=>p.score),0);
+  const before=new Map(), oldRank=new Map();
+  playersEl.querySelectorAll('.player').forEach((el,r)=>{ if(el._p){ before.set(el._p, el.getBoundingClientRect()); oldRank.set(el._p, r); } });
   playersEl.innerHTML='';
-  players.forEach((p,i)=>{
+  rankOrder().forEach((i,r)=>{ const p=players[i];
     const el=document.createElement('div');
     el.className='player'+(p.score>0&&p.score===max?' lead':'');
     el.innerHTML=`<span class="pno"><span>${i+1}</span></span><input class="pname" value="${esc(p.name)}" placeholder="Player ${i+1}" aria-label="Player name"/>
@@ -439,10 +526,21 @@ function renderPlayers(){
     const inp=el.querySelector('.pname');
     inp.oninput=()=>{ p.name=inp.value; save(); };
     inp.onkeydown=e=>{ if(e.key==='Enter') inp.blur(); };
-    el.querySelector('.plus').onclick=()=>{ p.score++; save(); renderPlayers(); };
-    el.querySelector('.minus').onclick=()=>{ p.score--; save(); renderPlayers(); };
+    el.querySelector('.plus').onclick=()=>{ p.score++; save(); renderPlayers(p,1); sfx.point(); };
+    el.querySelector('.minus').onclick=()=>{ p.score--; save(); renderPlayers(p,-1); };
     el.querySelector('.pdel').onclick=()=>{ if(p.score===0||confirm(`Remove ${p.name||'Player '+(i+1)}?`)){ players.splice(i,1); save(); renderPlayers(); } };
+    el._p=p;
     playersEl.appendChild(el);
+    if(changed===p && delta){ const sc=el.querySelector('.score'); sc.classList.add('pop'); if(delta<0) sc.classList.add('neg'); }
+    if(oldRank.has(p) && oldRank.get(p)!==r){
+      const up=oldRank.get(p)>r, m=document.createElement('span');
+      m.className='moved'+(up?'':' down'); m.textContent=(up?'▲':'▼')+Math.abs(oldRank.get(p)-r); el.querySelector('.score').after(m);
+    }
+  });
+  playersEl.querySelectorAll('.player').forEach(el=>{
+    const a=before.get(el._p); if(!a) return;
+    const b=el.getBoundingClientRect(), dx=a.left-b.left, dy=a.top-b.top;
+    if(dx||dy) el.animate([{transform:`translate(${dx}px,${dy}px)`,background:'#fff4d6'},{transform:'none',background:'transparent'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});
   });
   document.getElementById('pcount').textContent=players.length===1?'1 player':`${players.length} players`;
   fitPhotos();
@@ -467,6 +565,7 @@ function renderTally(){
   const medals=['🥇','🥈','🥉'];
   list.forEach((p,i)=>{
     const r=document.createElement('div'); r.className='rankrow'+(p.score===top&&top>0?' first':'');
+    r.style.animation=`fade .45s ${(list.length-1-i)*.18}s both`;
     r.innerHTML=`<span class="rk">${medals[i]||'#'+(i+1)}</span><span class="nm">${esc(p.display)}</span><span class="sc">${p.score}</span>`;
     body.appendChild(r);
   });

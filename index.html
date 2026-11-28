@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
+  :root{--page:1280px;
     --paper:#f3ecdc; --paper2:#e9dfc8; --card:#fbf7ee; --ink:#1d1b18; --ink2:#4a443b;
     --muted:#8a7f6c; --rule:#cbbd9f; --red:#c0392b; --red2:#e0533f; --teal:#1f6f78;
     --gold:#c9962e; --good:#2e7d4f; --shadow:0 8px 24px rgba(60,45,20,.18);
@@ -29,7 +29,7 @@
   /* ---------- Masthead + scorecard ---------- */
   #scorecard{position:sticky;top:0;z-index:50;background:rgba(243,236,220,.96);
     backdrop-filter:blur(6px);border-bottom:3px double var(--ink);box-shadow:0 4px 18px rgba(60,45,20,.12)}
-  .sc-inner{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .sc-inner{max-width:var(--page);margin:0 auto;padding:10px 20px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
   .brand{margin-right:auto;padding-top:2px;line-height:1}
   .brand .t{font-family:"Playfair Display",serif;font-weight:900;font-size:1.45rem;letter-spacing:-.01em;white-space:nowrap}
   .brand .t span{color:var(--red)}
@@ -65,7 +65,7 @@
   #scorecard.tally-mode .sc-label{display:block}
 
   /* ---------- Stage ---------- */
-  #stage{max-width:1180px;margin:14px auto;padding:0 20px 96px}
+  #stage{max-width:var(--page);margin:14px auto;padding:0 20px 96px}
   .slide{display:none;animation:fade .35s ease}
   .slide.active{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -117,8 +117,9 @@
   .clip.locked::after{content:"Clue hidden — press 📰 Next Clue";color:var(--muted);font-family:Inter,sans-serif;font-size:.85rem}
   .clip.locked span:not(.n){display:none}
   .cat{display:inline-block;font-family:Inter,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-right:8px;vertical-align:2px;color:#fff}
-  .cat-world{background:var(--teal)}.cat-aus{background:#1a7a3a}.cat-tech{background:#3b4a8c}.cat-ent{background:#9a3a7a}.cat-riddle{background:#b07d12}
-  .clip.riddle{grid-column:1/-1;background:#fff4d6;border-left-color:var(--gold)}
+  .cat-world{background:var(--teal)}.cat-aus{background:#1a7a3a}.cat-tech{background:#3b4a8c}.cat-ent{background:#9a3a7a}.cat-sport{background:#b5541c}.cat-science{background:#2f7d74}.cat-space{background:#24345e}.cat-royal{background:#6b3fa0}.cat-disaster{background:#8a2f2f}.cat-money{background:#3d6b2a}.cat-riddle{background:#b07d12}
+  .clip.riddle{grid-column:1/-1;background:#fff4d6;border-left-color:var(--gold);align-items:center}
+  .clip.riddle .sticks{height:40px;width:auto;margin-left:auto;flex:none}
   .clip.fresh{animation:stamp .4s ease}
   .clip .match{display:none;margin-left:8px;font-family:Inter,sans-serif;font-size:.78rem;font-weight:800;color:var(--red);white-space:nowrap}
   .clip .match .cat{margin:0 0 0 4px}
@@ -143,6 +144,23 @@
     transform:rotate(-6deg);line-height:1;flex:none;animation:slam .45s cubic-bezier(.2,1.6,.4,1)}
   @keyframes slam{from{transform:rotate(-6deg) scale(2.2);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
   .answerbox p{margin:0;font-size:1rem;line-height:1.45}
+  /* countdown drama */
+  .timer.warn .dial b{animation:tickpop 1s infinite}
+  @keyframes tickpop{0%{transform:scale(1.35)}30%{transform:scale(1)}}
+  .slide.urgent .sheet{box-shadow:var(--shadow),inset 0 0 0 3px rgba(192,57,43,.55);animation:urgent 1s infinite}
+  @keyframes urgent{50%{box-shadow:var(--shadow),inset 0 0 0 3px rgba(192,57,43,.12)}}
+  .slide.timesup .sheet{animation:shake .5s}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:95}
+  .sbtn.mute{width:auto;border-radius:3px;padding:0 6px;height:20px;font-size:.8rem;background:transparent;border-color:var(--rule)}
+  /* live leaderboard */
+  .player .moved{font-size:.62rem;font-weight:800;color:var(--teal);margin-left:2px;animation:movedfade 2.2s forwards}
+  .player .moved.down{color:var(--red)}
+  @keyframes movedfade{0%,60%{opacity:1}100%{opacity:0}}
+  .score.pop{animation:scorepop .5s}
+  @keyframes scorepop{0%{transform:scale(1.9);color:var(--teal)}100%{transform:none}}
+  .score.pop.neg{animation-name:scoredrop}
+  @keyframes scoredrop{0%{transform:scale(.6);color:var(--red)}100%{transform:none}}
 
   /* intro */
   .intro{text-align:center}
@@ -157,7 +175,7 @@
   .intro .foot{font-family:"Special Elite",monospace;color:var(--muted);margin-top:14px;font-size:.85rem}
 
   /* nav */
-  #nav{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:8px max(20px,calc((100vw - 1180px)/2 + 20px));display:flex;align-items:center;justify-content:space-between;gap:12px;
+  #nav{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:8px max(20px,calc((100vw - var(--page))/2 + 20px));display:flex;align-items:center;justify-content:space-between;gap:12px;
     background:rgba(243,236,220,.96);backdrop-filter:blur(6px);border-top:3px double var(--ink);box-shadow:0 -4px 18px rgba(60,45,20,.12)}
   .navbtn{cursor:pointer;background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:9px 20px;font-weight:700;box-shadow:2px 2px 0 var(--ink)}
   .navbtn:disabled{opacity:.35;cursor:not-allowed}
@@ -204,7 +222,7 @@
   <div class="sc-inner">
     <div class="brand"><div class="t">Identify the <span>Year</span></div><div class="s">The Team Time-Machine Quiz</div></div>
     <div class="board">
-      <div class="board-head"><span class="board-title">Score Card</span><span class="board-count" id="pcount"></span><button class="pbtn" id="addPlayer">＋ Add Player</button></div>
+      <div class="board-head"><span class="board-title">Score Card</span><span class="board-count" id="pcount"></span><button class="sbtn mute" id="muteBtn" title="Sound effects on/off">🔊</button><button class="pbtn" id="addPlayer">＋ Add Player</button></div>
       <div class="players" id="players"></div>
     </div>
     <div class="sc-label">Score Card</div>
@@ -212,6 +230,7 @@
 </div>
 
 <div id="stage"></div>
+<canvas id="confetti"></canvas>
 
 <div id="nav">
   <button class="navbtn" id="prevBtn">‹ Prev</button>
@@ -225,7 +244,7 @@
 /* =========================================================================
    QUESTIONS — every year is between 1990 and 2026.
    y: answer year · m: media clues (img / gif / video) · c: headline clues
-   h: hint (the year's biggest headline, not in any clue) · r: maths riddle (clue 5) · e: answer explanation
+   h: hint (the year's biggest headline, not in any clue) · r: wrong matchstick sum (clue 5) · e: answer explanation
    ========================================================================= */
 const GAME = [
 {
@@ -234,17 +253,17 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r22-1.jpg",
-"cat": "world"
+"cat": "royal"
 },
 {
 "t": "img",
-"src": "media/r22-2.jpg",
-"cat": "aus"
+"src": "media/r22-2.png",
+"cat": "tech"
 },
 {
 "t": "video",
 "src": "media/r22-3.mp4",
-"cat": "tech",
+"cat": "space",
 "poster": "media/r22-3-poster.jpg"
 },
 {
@@ -255,27 +274,26 @@ const GAME = [
 ],
 "c": [
 "Prince William and Kate Middleton kiss on the palace balcony after their wedding.",
-"Category 5 Cyclone Yasi slams into north Queensland.",
+"Microsoft buys Skype for $8.5 billion, its biggest deal ever.",
 "The final Space Shuttle mission lifts off.",
 "The last Harry Potter film premieres in London's Trafalgar Square."
 ],
 "h": "India win the Cricket World Cup at home.",
-"r": "Double my last two digits and add 7. You get 29.",
-"e": "2011: Cyclone Yasi (Feb), the royal wedding (Apr), the last shuttle launch (Jul), the final Harry Potter film (Jul)."
+"r": "35x51+22=2071",
+"e": "2011: the royal wedding (Apr), Microsoft bought Skype (May), the last Shuttle (Jul), the last Harry Potter film (Jul)."
 },
 {
 "y": 2017,
 "m": [
 {
-"t": "video",
-"src": "media/r29-1.mp4",
-"cat": "world",
-"poster": "media/r29-1-poster.jpg"
+"t": "img",
+"src": "media/r29-1.jpg",
+"cat": "money"
 },
 {
 "t": "img",
 "src": "media/r29-2.jpg",
-"cat": "aus"
+"cat": "sport"
 },
 {
 "t": "img",
@@ -289,14 +307,14 @@ const GAME = [
 }
 ],
 "c": [
-"A total solar eclipse crosses the entire United States.",
+"Bitcoin's price rockets from about $1,000 to nearly $20,000 in a single year.",
 "Roger Federer beats Rafael Nadal in an epic Australian Open final in Melbourne.",
 "Nintendo launches the Switch, a console you can take with you.",
-"Wonder Woman becomes a box-office smash."
+"Luis Fonsi's 'Despacito' becomes the most-watched video ever on YouTube."
 ],
-"h": "'Despacito' becomes the most-watched video on YouTube.",
-"r": "I'm a prime number, and my digits add up to 10.",
-"e": "2017: the Federer–Nadal Australian Open final (Jan), the Nintendo Switch (Mar), Wonder Woman (Jun), the Great American Eclipse (Aug)."
+"h": "The WannaCry ransomware attack locks computers in 150 countries, including Britain's NHS hospitals.",
+"r": "42x50-63=2077",
+"e": "2017: Federer–Nadal (Jan), the Switch (Mar), Despacito, Bitcoin's boom to nearly $20,000 (Dec). WannaCry (May)."
 },
 {
 "y": 2003,
@@ -308,30 +326,30 @@ const GAME = [
 },
 {
 "t": "img",
-"src": "media/r13-2.jpg",
-"cat": "aus"
+"src": "media/r13-2.png",
+"cat": "disaster"
 },
 {
 "t": "video",
 "src": "media/r13-3.mp4",
-"cat": "tech",
+"cat": "space",
 "poster": "media/r13-3-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r13-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
 "A statue of Saddam Hussein is pulled down in Baghdad.",
-"A firestorm tears into Canberra's suburbs, destroying nearly 500 homes.",
+"The SARS virus spreads from China around the world, and face masks appear across Asia.",
 "The Space Shuttle Columbia crew speak from orbit, two weeks before the shuttle breaks up on re-entry.",
 "Captain Ricky Ponting smashes 140 not out as Australia thrash India in the Cricket World Cup final in Johannesburg."
 ],
 "h": "Concorde makes its final commercial flight.",
-"r": "I'm a prime number, and my digits add up to 5.",
-"e": "2003: the Canberra firestorm (Jan), Columbia lost (Feb), Saddam's statue toppled (Apr), Australia won the Cricket World Cup (Mar). Also Jonny Wilkinson's World Cup drop goal in Sydney."
+"r": "32x64-45=2093",
+"e": "2003: Columbia lost (Feb), Ponting's World Cup (Mar), SARS (Mar–May), Saddam's statue toppled (Apr). Concorde's last flight (Oct)."
 },
 {
 "y": 1990,
@@ -344,8 +362,8 @@ const GAME = [
 },
 {
 "t": "img",
-"src": "media/r01-2.jpg",
-"cat": "aus"
+"src": "media/r01-2.png",
+"cat": "tech"
 },
 {
 "t": "img",
@@ -355,18 +373,18 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r01-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
 "Nelson Mandela, freed after 27 years in prison, tours the world. Listen to him speak.",
-"Nicole Kidman stars opposite Tom Cruise in Days of Thunder, and they marry on Christmas Eve.",
+"Microsoft releases Windows 3.0, the first Windows that sells by the millions.",
 "Nintendo's 16-bit Super Famicom (the Super Nintendo) goes on sale in Japan with Super Mario World.",
 "Pavarotti's 'Nessun Dorma' becomes the anthem of the World Cup in Italy, won by West Germany."
 ],
 "h": "East and West Germany reunite after 45 years apart.",
-"r": "Double my last two digits and add 7. You get 187.",
-"e": "1990: Mandela freed (Feb) and on a world tour (Jun), West Germany won the World Cup in Italy to 'Nessun Dorma' (Jul), the Super Famicom launched in Japan (Nov), Nicole Kidman married Tom Cruise (Dec). Germany also reunified (Oct)."
+"r": "33x63-88=1930",
+"e": "1990: Mandela freed (Feb), Windows 3.0 (May), West Germany's World Cup in Italy (Jul), the Super Famicom (Nov). Germany also reunified (Oct)."
 },
 {
 "y": 2022,
@@ -374,17 +392,17 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r35-1.jpg",
-"cat": "world"
+"cat": "sport"
 },
 {
 "t": "img",
 "src": "media/r35-2.jpg",
-"cat": "aus"
+"cat": "money"
 },
 {
 "t": "video",
 "src": "media/r35-3.mp4",
-"cat": "tech",
+"cat": "space",
 "poster": "media/r35-3-poster.jpg"
 },
 {
@@ -395,27 +413,26 @@ const GAME = [
 ],
 "c": [
 "Lionel Messi finally wins the World Cup as Argentina beat France on penalties in Qatar.",
-"Nick Kyrgios reaches the Wimbledon final.",
+"Apple becomes the first company worth $3 trillion.",
 "The James Webb Space Telescope releases its first pictures of the deep universe.",
 "Top Gun: Maverick flies past a billion dollars at the box office."
 ],
 "h": "The world's population passes 8 billion.",
-"r": "My four digits add up to 6, and I end in 2.",
-"e": "2022: Top Gun: Maverick (May), Kyrgios in the Wimbledon final (Jul), Webb's first images (Jul), NASA's DART hit an asteroid (Sep), Messi's World Cup in Qatar (Dec)."
+"r": "37x52+98=2023",
+"e": "2022: Apple hit $3 trillion (Jan), Top Gun: Maverick (May), Webb's first images (Jul), Messi's World Cup (Dec). 8 billion people (Nov)."
 },
 {
 "y": 1998,
 "m": [
 {
-"t": "video",
-"src": "media/r08-1.mp4",
-"cat": "world",
-"poster": "media/r08-1-poster.jpg"
+"t": "img",
+"src": "media/r08-1.jpg",
+"cat": "sport"
 },
 {
 "t": "img",
 "src": "media/r08-2.jpg",
-"cat": "aus"
+"cat": "tech"
 },
 {
 "t": "img",
@@ -429,14 +446,14 @@ const GAME = [
 }
 ],
 "c": [
-"77-year-old John Glenn, the first American to orbit the Earth, blasts back into space aboard Space Shuttle Discovery.",
-"A savage storm hits the Sydney to Hobart yacht race; six sailors die.",
+"Zinedine Zidane heads two goals as hosts France beat Brazil 3–0 to win the World Cup.",
+"Apple's see-through, Bondi-blue iMac goes on sale and saves the company.",
 "Two Stanford students found a search engine called Google.",
 "Titanic wins 11 Oscars and Celine Dion's 'My Heart Will Go On' is everywhere."
 ],
-"h": "France win the football World Cup on home soil.",
-"r": "Half of me is 999.",
-"e": "1998: Titanic's 11 Oscars (Mar), John Glenn's return to space (Oct), Google founded (Sep), the Sydney to Hobart tragedy (Dec). France also won the World Cup (Jul)."
+"h": "Windows 98 crashes with a 'blue screen of death' live on stage while Bill Gates shows it off.",
+"r": "34x60-42=1986",
+"e": "1998: Titanic's 11 Oscars (Mar), France's World Cup (Jul), the iMac (Aug), Google founded (Sep). Windows 98 crashed on stage (Apr)."
 },
 {
 "y": 2021,
@@ -450,12 +467,12 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r33-2.jpg",
-"cat": "aus"
+"cat": "science"
 },
 {
 "t": "img",
 "src": "media/r33-3.jpg",
-"cat": "tech"
+"cat": "money"
 },
 {
 "t": "img",
@@ -465,27 +482,26 @@ const GAME = [
 ],
 "c": [
 "The giant Ever Given container ship gets stuck in the Suez Canal.",
-"Melbourne becomes one of the most locked-down cities on Earth.",
+"COVID-19 vaccines are rolled out around the world; billions of doses go into arms.",
 "Tesla's shares soar until it is worth $1 trillion, and Elon Musk becomes the world's richest person.",
 "Squid Game becomes Netflix's biggest show ever."
 ],
 "h": "The 'Tokyo 2020' Olympics are held, a year late.",
-"r": "In Roman numerals I'm written MMXXI.",
-"e": "2021: Perseverance landed (Feb), Tesla hit $1 trillion (Oct), the Ever Given (Mar), Melbourne's lockdowns, Squid Game (Sep)."
+"r": "33x50+41=2027",
+"e": "2021: the Ever Given (Mar), COVID vaccines rolled out, Squid Game (Sep), Tesla hit $1 trillion (Oct). The Tokyo Olympics (Jul–Aug)."
 },
 {
 "y": 1997,
 "m": [
 {
-"t": "video",
-"src": "media/r07-1.mp4",
-"cat": "world",
-"poster": "media/r07-1-poster.jpg"
+"t": "img",
+"src": "media/r07-1.jpg",
+"cat": "world"
 },
 {
 "t": "img",
 "src": "media/r07-2.jpg",
-"cat": "aus"
+"cat": "space"
 },
 {
 "t": "img",
@@ -499,28 +515,27 @@ const GAME = [
 }
 ],
 "c": [
-"Michael Jordan's NBA champions, the Chicago Bulls, visit the White House, and the president gets his own Bulls jacket.",
-"A landslide at Thredbo ski village kills 18; Stuart Diver is pulled out alive.",
+"Britain hands Hong Kong back to China after 156 years.",
+"NASA's Pathfinder lands on Mars and its little rover, Sojourner, goes for a drive.",
 "IBM's Deep Blue computer beats world chess champion Garry Kasparov.",
 "James Cameron's Titanic sails into cinemas and becomes the biggest film ever."
 ],
-"h": "Hong Kong is handed back to China.",
-"r": "Flip my last two digits and you get 79; all four of my digits add up to 26.",
-"e": "1997: Deep Blue beat Kasparov (May), the Hong Kong handover (Jul), the Thredbo landslide (Jul), Titanic released (Dec). Michael Jordan's Bulls visited the White House (Apr) and won another title (Jun); Comet Hale-Bopp lit up the sky."
+"h": "Mike Tyson bites off part of Evander Holyfield's ear in a world title fight.",
+"r": "42x48+65=1991",
+"e": "1997: Deep Blue beat Kasparov (May), Hong Kong handed back (Jul), Pathfinder on Mars (Jul), Titanic (Dec). Tyson bit Holyfield (Jun)."
 },
 {
 "y": 1992,
 "m": [
 {
-"t": "video",
-"src": "media/r03-1.mp4",
-"cat": "world",
-"poster": "media/r03-1-poster.jpg"
+"t": "img",
+"src": "media/r03-1.jpg",
+"cat": "sport"
 },
 {
 "t": "img",
 "src": "media/r03-2.jpg",
-"cat": "aus"
+"cat": "sport"
 },
 {
 "t": "img",
@@ -534,14 +549,14 @@ const GAME = [
 }
 ],
 "c": [
-"George Bush, Bill Clinton and Ross Perot face off in a three-way presidential debate.",
+"Michael Jordan, Magic Johnson and the 'Dream Team' win basketball gold at the Barcelona Olympics.",
 "Australia and New Zealand host the Cricket World Cup; Imran Khan's Pakistan win the final at the MCG.",
 "Nokia's first mass-produced GSM mobile phone goes on sale, and the first-ever text message is sent.",
 "Euro Disney opens its gates outside Paris."
 ],
-"h": "Barcelona hosts the Olympics and the 'Dream Team'.",
-"r": "I am 44 squared plus 56. (Hint: 44 × 44 = 1,936)",
-"e": "1992: the Cricket World Cup in Australia & NZ (Feb–Mar), Euro Disney opened (Apr), the Nokia 1011 went on sale (Nov), the Bush–Clinton–Perot debates (Oct) and the first text message: 'Merry Christmas' (Dec)."
+"h": "Fire tears through Windsor Castle in what the Queen calls her 'annus horribilis'.",
+"r": "96x54+48=1952",
+"e": "1992: the Cricket World Cup (Feb–Mar), Euro Disney opened (Apr), the Dream Team in Barcelona (Jul–Aug), the first text message (Dec). Windsor Castle burned (Nov)."
 },
 {
 "y": 2005,
@@ -549,18 +564,17 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r15-1.jpg",
-"cat": "world"
+"cat": "disaster"
 },
 {
 "t": "img",
 "src": "media/r15-2.jpg",
-"cat": "aus"
+"cat": "ent"
 },
 {
-"t": "video",
-"src": "media/r15-3.mp4",
-"cat": "tech",
-"poster": "media/r15-3-poster.jpg"
+"t": "img",
+"src": "media/r15-3.jpg",
+"cat": "tech"
 },
 {
 "t": "img",
@@ -570,13 +584,13 @@ const GAME = [
 ],
 "c": [
 "Hurricane Katrina floods New Orleans and the Gulf Coast.",
-"The Socceroos beat Uruguay on penalties to reach their first World Cup in 32 years.",
-"NASA readies Space Shuttle Discovery to return to flight, the first launch since the Columbia disaster.",
+"Live 8 concerts in ten cities, including Hyde Park, London, call on world leaders to end poverty.",
+"Three former PayPal workers launch YouTube; its first video is 'Me at the zoo'.",
 "Star Wars: Revenge of the Sith completes the prequel trilogy."
 ],
-"h": "YouTube's very first video is uploaded.",
-"r": "Multiply my last two digits by 3, then subtract 4. You get 11.",
-"e": "2005: Revenge of the Sith (May), Discovery's Return to Flight (Jul), Hurricane Katrina (Aug), the Socceroos reached the World Cup (Nov). YouTube also launched."
+"h": "Prince Charles marries Camilla Parker Bowles.",
+"r": "43x45+10=2009",
+"e": "2005: YouTube's first video (Apr), Revenge of the Sith (May), Live 8 (Jul), Hurricane Katrina (Aug). Charles married Camilla (Apr)."
 },
 {
 "y": 2025,
@@ -584,13 +598,13 @@ const GAME = [
 {
 "t": "video",
 "src": "media/r39-1.mp4",
-"cat": "world",
+"cat": "disaster",
 "poster": "media/r39-1-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r39-2.jpg",
-"cat": "aus"
+"cat": "world"
 },
 {
 "t": "img",
@@ -605,13 +619,13 @@ const GAME = [
 ],
 "c": [
 "Firefighting 'Super Scooper' planes battle the Palisades fire in Los Angeles.",
-"Oscar Piastri leads the Formula 1 championship for much of the season.",
+"Thieves steal crown jewels from the Louvre in Paris in broad daylight, in just seven minutes.",
 "China's DeepSeek AI app stuns Silicon Valley.",
 "Oasis reunite for their first tour in 16 years."
 ],
-"h": "Thieves steal crown jewels from the Louvre in broad daylight.",
-"r": "Add 25 to me and divide by 5: you get 410.",
-"e": "2025: the LA wildfires (Jan), DeepSeek (Jan), the Oasis reunion tour, Piastri's title fight, the Louvre jewel heist (Oct)."
+"h": "Microsoft shuts down Skype after 22 years.",
+"r": "44x48-67=2026",
+"e": "2025: the Palisades fire (Jan), DeepSeek (Jan), Oasis reunited (Jul), the Louvre heist (Oct). Skype shut down (May)."
 },
 {
 "y": 2010,
@@ -619,13 +633,13 @@ const GAME = [
 {
 "t": "video",
 "src": "media/r19-1.mp4",
-"cat": "world",
+"cat": "disaster",
 "poster": "media/r19-1-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r19-2.jpg",
-"cat": "aus"
+"cat": "disaster"
 },
 {
 "t": "img",
@@ -640,27 +654,26 @@ const GAME = [
 ],
 "c": [
 "An Icelandic volcano's ash cloud grounds flights across Europe.",
-"A Qantas A380's engine explodes after take-off from Singapore; the pilots land all 469 people safely.",
+"A massive earthquake devastates Haiti's capital, Port-au-Prince.",
 "Apple unveils the iPad.",
 "Christopher Nolan's Inception premieres."
 ],
 "h": "33 trapped Chilean miners are rescued.",
-"r": "Double my last two digits and add 7. You get 27.",
-"e": "2010: the iPad (Jan), Eyjafjallajökull's ash cloud (Apr), Inception (Jul), Qantas QF32's engine blew apart mid-air (Nov). Also the Burj Khalifa opened."
+"r": "31x64+26=2019",
+"e": "2010: the Haiti earthquake (Jan), the iPad (Jan), the ash cloud (Apr), Inception (Jul). The Chilean miners were rescued (Oct)."
 },
 {
 "y": 1993,
 "m": [
 {
-"t": "video",
-"src": "media/r04-1.mp4",
-"cat": "world",
-"poster": "media/r04-1-poster.jpg"
+"t": "img",
+"src": "media/r04-1.jpg",
+"cat": "world"
 },
 {
 "t": "img",
 "src": "media/r04-2.jpg",
-"cat": "aus"
+"cat": "sport"
 },
 {
 "t": "img",
@@ -674,28 +687,27 @@ const GAME = [
 }
 ],
 "c": [
-"The FBI's 51-day siege of the Branch Davidian compound in Waco, Texas ends in fire. Listen to the agents' radio.",
+"'And the winner is... Sydney!' The IOC picks Sydney to host the next-but-one Summer Olympics.",
 "Shane Warne bowls Mike Gatting with the 'Ball of the Century' in his first Ashes Test.",
 "Intel launches its very first Pentium processor.",
 "Steven Spielberg's Jurassic Park brings dinosaurs back to life and becomes the biggest film ever made (so far)."
 ],
-"h": "'And the winner is... Sydney!' Sydney wins the race to host the 2000 Olympics.",
-"r": "I'm a prime number, and my digits add up to 22.",
-"e": "1993: Pentium launched (Mar), the Waco siege ended (Apr), Warne's 'Ball of the Century' (Jun), and Jurassic Park ruled the box office (Jun). Also the Oslo Accords handshake and Sydney winning the 2000 Olympics."
+"h": "CERN makes the World Wide Web free for everyone to use.",
+"r": "39x53-14=1999",
+"e": "1993: the Pentium (Mar), Warne's 'Ball of the Century' (Jun), Jurassic Park (Jun), Sydney won the 2000 Olympics (Sep). CERN made the Web free (Apr)."
 },
 {
 "y": 2000,
 "m": [
 {
-"t": "video",
-"src": "media/r10-1.mp4",
-"cat": "world",
-"poster": "media/r10-1-poster.jpg"
+"t": "img",
+"src": "media/r10-1.jpg",
+"cat": "disaster"
 },
 {
 "t": "img",
 "src": "media/r10-2.jpg",
-"cat": "aus"
+"cat": "sport"
 },
 {
 "t": "img",
@@ -709,14 +721,14 @@ const GAME = [
 }
 ],
 "c": [
-"A US president comments on an election too close to call: Bush v Gore.",
+"An Air France Concorde crashes on take-off from Paris, the only Concorde crash ever.",
 "Cathy Freeman wins 400m gold in front of a home crowd.",
 "Sony's PlayStation 2 launches and doubles as a DVD player.",
 "Russell Crowe's Gladiator is a box-office smash."
 ],
-"h": "Concorde crashes on take-off near Paris.",
-"r": "Add 25 to me and divide by 5: you get 405.",
-"e": "2000: Gladiator (May), the Concorde crash (Jul), Cathy Freeman's gold in Sydney (Sep), PlayStation 2, and Bush v Gore (Nov)."
+"h": "The dot-com bubble bursts: the Nasdaq loses more than three-quarters of its value over the next two years.",
+"r": "36x57-52=2009",
+"e": "2000: the dot-com crash began (Mar), Gladiator (May), Concorde crashed (Jul), Freeman's gold (Sep), the PS2 (Mar/Oct)."
 },
 {
 "y": 2014,
@@ -724,12 +736,12 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r26-1.jpg",
-"cat": "world"
+"cat": "sport"
 },
 {
 "t": "img",
 "src": "media/r26-2.jpg",
-"cat": "aus"
+"cat": "disaster"
 },
 {
 "t": "img",
@@ -745,13 +757,13 @@ const GAME = [
 ],
 "c": [
 "Germany beat Argentina in Rio to win the World Cup.",
-"A gunman takes hostages at the Lindt Café in Sydney's Martin Place.",
+"The deadliest Ebola outbreak in history spreads across West Africa.",
 "Apple goes big with the iPhone 6 and 6 Plus, then 'Bendgate' follows.",
 "Everyone is tipping ice water over their heads for the ALS Ice Bucket Challenge."
 ],
 "h": "Malaysia Airlines flight MH370 vanishes.",
-"r": "Flip my last two digits and you get 41; all four of my digits add up to 7.",
-"e": "2014: MH370 vanished (Mar), the World Cup in Brazil (Jun–Jul), the Ice Bucket Challenge (Aug), the iPhone 6 (Sep), the Lindt Café siege (Dec)."
+"r": "33x51+25=2074",
+"e": "2014: MH370 (Mar), Ebola in West Africa, Germany's World Cup (Jul), the Ice Bucket Challenge (Aug), the iPhone 6 (Sep)."
 },
 {
 "y": 2020,
@@ -765,7 +777,7 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r32-2.jpg",
-"cat": "aus"
+"cat": "disaster"
 },
 {
 "t": "img",
@@ -785,7 +797,7 @@ const GAME = [
 "Bong Joon-ho's Parasite becomes the first film not in English to win the Best Picture Oscar."
 ],
 "h": "Toilet paper flies off supermarket shelves as panic buying sweeps the world.",
-"r": "Add 25 to me and divide by 5: you get 409.",
+"r": "39x52+44=2028",
 "e": "2020: the Black Summer bushfires (Jan), Parasite's Best Picture Oscar (Feb), COVID lockdowns (Mar) and the Zoom boom, SpaceX's Demo-2 (May)."
 },
 {
@@ -794,13 +806,13 @@ const GAME = [
 {
 "t": "video",
 "src": "media/r37-1.mp4",
-"cat": "world",
+"cat": "royal",
 "poster": "media/r37-1-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r37-2.jpg",
-"cat": "aus"
+"cat": "sport"
 },
 {
 "t": "img",
@@ -815,13 +827,13 @@ const GAME = [
 ],
 "c": [
 "Church bells ring out as King Charles III is crowned.",
-"The Matildas reach the World Cup semi-finals; the nation stops for their penalty shootout.",
+"Spain win the Women's World Cup in Sydney, as co-hosts Australia's Matildas reach the semi-finals.",
 "ChatGPT sets off a worldwide AI boom.",
 "Barbie and Oppenheimer open on the same day: 'Barbenheimer'."
 ],
 "h": "The Titan submersible is lost on a dive to the Titanic.",
-"r": "Flip my last two digits and you get 32; all four of my digits add up to 7.",
-"e": "2023: ChatGPT's AI boom, the coronation (May), the Titan sub (Jun), Barbenheimer (Jul), the Matildas' World Cup run (Aug)."
+"r": "42x46+91=2025",
+"e": "2023: ChatGPT's AI boom, the coronation (May), the Titan sub (Jun), Barbenheimer (Jul), the Women's World Cup (Jul–Aug)."
 },
 {
 "y": 2013,
@@ -829,13 +841,13 @@ const GAME = [
 {
 "t": "video",
 "src": "media/r25-1.mp4",
-"cat": "world",
+"cat": "space",
 "poster": "media/r25-1-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r25-2.jpg",
-"cat": "aus"
+"cat": "royal"
 },
 {
 "t": "img",
@@ -845,18 +857,18 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r25-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
 "Astronaut Chris Hadfield, who sang 'Space Oddity' on the space station, lands safely back on Earth.",
-"The Vivid light festival glows around Sydney Harbour as the Opera House turns 40.",
+"Prince William and Kate's first baby, Prince George, is born; a future king.",
 "Microsoft launches the Xbox One.",
-"Miley Cyrus swings in on a 'Wrecking Ball'."
+"Sachin Tendulkar, cricket's greatest run-scorer, retires after his 200th Test match."
 ],
-"h": "Prince George is born.",
-"r": "My four digits add up to 6, and I end in 3.",
-"e": "2013: Chris Hadfield's return from space (May), Vivid Sydney and the Opera House's 40th birthday, Miley's 'Wrecking Ball' (Aug), the Xbox One (Nov). Also Typhoon Haiyan."
+"h": "Microsoft agrees to buy Nokia's mobile phone business.",
+"r": "38x54-35=2073",
+"e": "2013: Hadfield home (May), Prince George born (Jul), the Xbox One (Nov), Sachin retired (Nov). Microsoft bought Nokia's phones (Sep)."
 },
 {
 "y": 1999,
@@ -864,13 +876,13 @@ const GAME = [
 {
 "t": "video",
 "src": "media/r09-1.mp4",
-"cat": "world",
+"cat": "science",
 "poster": "media/r09-1-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r09-2.png",
-"cat": "aus"
+"cat": "sport"
 },
 {
 "t": "img",
@@ -890,7 +902,7 @@ const GAME = [
 "'...Baby One More Time' makes Britney Spears a superstar."
 ],
 "h": "The euro is launched as the new currency of 11 European countries.",
-"r": "I am 44 squared plus 63. (Hint: 44 × 44 = 1,936)",
+"r": "43x45+21=1989",
 "e": "1999: the euro launched (Jan), Europe's total eclipse (Aug), Britney's breakthrough, Australia won the Cricket World Cup (Jun), Y2K preparations. Putin became acting president on 31 December."
 },
 {
@@ -905,7 +917,7 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r27-2.jpg",
-"cat": "aus"
+"cat": "sport"
 },
 {
 "t": "img",
@@ -925,7 +937,7 @@ const GAME = [
 "Star Wars: The Force Awakens premieres in Hollywood."
 ],
 "h": "'The dress': is it blue and black, or white and gold?",
-"r": "Multiply my last two digits by 3, then subtract 4. You get 41.",
+"r": "42x46+93=2075",
 "e": "2015: 'the dress' (Feb), Australia's Cricket World Cup (Mar), the Apple Watch (Apr), New Horizons at Pluto (Jul), The Force Awakens (Dec), the Paris climate agreement (Dec)."
 },
 {
@@ -934,18 +946,18 @@ const GAME = [
 {
 "t": "video",
 "src": "media/r23-1.mp4",
-"cat": "world",
+"cat": "disaster",
 "poster": "media/r23-1-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r23-2.jpg",
-"cat": "aus"
+"cat": "space"
 },
 {
 "t": "img",
 "src": "media/r23-3.jpg",
-"cat": "tech"
+"cat": "money"
 },
 {
 "t": "img",
@@ -955,13 +967,13 @@ const GAME = [
 ],
 "c": [
 "Hurricane Sandy batters the US East Coast.",
-"Sally Pearson wins the 100m hurdles gold for Australia at the London Olympics.",
+"NASA's car-sized Curiosity rover lands on Mars by 'sky crane'.",
 "Facebook lists on the Nasdaq stock exchange, valued at over $100 billion, the biggest tech share sale ever.",
 "'Gangnam Style' becomes the first YouTube video to reach a billion views."
 ],
 "h": "Felix Baumgartner skydives from the edge of space and breaks the sound barrier.",
-"r": "I am 44 squared plus 76. (Hint: 44 × 44 = 1,936)",
-"e": "2012: Facebook's Nasdaq listing (May), the London Olympics and Sally Pearson's hurdles gold (Aug), Hurricane Sandy (Oct), Gangnam Style's billion views (Dec)."
+"r": "32x60+52=2072",
+"e": "2012: Facebook's listing (May), Curiosity on Mars (Aug), Hurricane Sandy (Oct), Gangnam Style (Dec). Baumgartner's jump (Oct)."
 },
 {
 "y": 2008,
@@ -975,7 +987,7 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r17-2.jpg",
-"cat": "aus"
+"cat": "sport"
 },
 {
 "t": "img",
@@ -985,18 +997,18 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r17-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
 "Crowds pour into the streets of Washington as Barack Obama is elected president.",
-"Swimmer Stephanie Rice wins three gold medals at the Beijing Olympics, all in world-record times.",
+"Beijing opens its Olympics with a spectacular ceremony in the Bird's Nest stadium.",
 "The very first Android phone goes on sale.",
 "Cricket's Indian Premier League plays its first season, and Shane Warne's Rajasthan Royals win it."
 ],
 "h": "The Large Hadron Collider, the world's biggest machine, is switched on near Geneva.",
-"r": "Half of me is 1,004.",
-"e": "2008: the first IPL (Apr–Jun), Stephanie Rice's three golds at the Beijing Olympics (Aug), the first Android phone (Oct), Obama elected (Nov)."
+"r": "38x57+70=2006",
+"e": "2008: the IPL began (Apr), the Beijing Olympics (Aug), the first Android phone (Oct), Obama elected (Nov). The LHC switched on (Sep)."
 },
 {
 "y": 2018,
@@ -1004,17 +1016,17 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r30-1.jpg",
-"cat": "world"
+"cat": "royal"
 },
 {
 "t": "img",
 "src": "media/r30-2.jpg",
-"cat": "aus"
+"cat": "world"
 },
 {
 "t": "video",
 "src": "media/r30-3.mp4",
-"cat": "tech",
+"cat": "space",
 "poster": "media/r30-3-poster.jpg"
 },
 {
@@ -1030,22 +1042,21 @@ const GAME = [
 "Avengers: Infinity War ends with half the universe snapped away."
 ],
 "h": "England reach a World Cup semi-final; France win it.",
-"r": "Half of me is 1,009.",
+"r": "33x83-61=2016",
 "e": "2018: Falcon Heavy (Feb), Infinity War (Apr), Harry & Meghan's wedding (May), the Thai cave rescue (Jul)."
 },
 {
 "y": 2009,
 "m": [
 {
-"t": "video",
-"src": "media/r18-1.mp4",
-"cat": "world",
-"poster": "media/r18-1-poster.jpg"
+"t": "img",
+"src": "media/r18-1.jpg",
+"cat": "world"
 },
 {
 "t": "img",
 "src": "media/r18-2.jpg",
-"cat": "aus"
+"cat": "ent"
 },
 {
 "t": "img",
@@ -1055,32 +1066,31 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r18-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
-"A crowd fills the National Mall for a concert on the eve of a historic inauguration.",
-"The Black Saturday bushfires kill 173 people in Victoria.",
+"Swine flu spreads from Mexico around the world and is declared a pandemic.",
+"James Cameron's 3D epic Avatar opens and becomes the highest-grossing film of all time.",
 "The first Bitcoin is mined by the mysterious 'Satoshi Nakamoto'.",
-"Unknown Scottish singer Susan Boyle stuns the judges on Britain's Got Talent and becomes a YouTube sensation."
+"Usain Bolt smashes his own 100m world record in Berlin, running 9.58 seconds, a record that still stands."
 ],
 "h": "A plane lands safely on the Hudson River.",
-"r": "I am 41 × 49.",
-"e": "2009: the first Bitcoin mined (Jan), the 'We Are One' concert and Obama's inauguration (Jan), Black Saturday (Feb), Susan Boyle's audition (Apr)."
+"r": "34x68+37=2003",
+"e": "2009: the first Bitcoin (Jan), swine flu (Apr–Jun), Bolt's 9.58 (Aug), Avatar (Dec). A plane landed on the Hudson (Jan)."
 },
 {
 "y": 2006,
 "m": [
 {
-"t": "video",
-"src": "media/r16-1.mp4",
-"cat": "world",
-"poster": "media/r16-1-poster.jpg"
+"t": "img",
+"src": "media/r16-1.jpg",
+"cat": "space"
 },
 {
 "t": "img",
 "src": "media/r16-2.jpg",
-"cat": "aus"
+"cat": "tech"
 },
 {
 "t": "img",
@@ -1090,18 +1100,18 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r16-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
-"Space Shuttle Discovery lights up the night sky, taking Sunita Williams to the space station for a record-breaking stay.",
-"Melbourne hosts the Commonwealth Games, and triathlete Emma Snowsill wins gold.",
+"Astronomers vote to demote Pluto: it's now a 'dwarf planet'.",
+"Jack Dorsey sends the first-ever tweet: 'just setting up my twttr'.",
 "Nintendo shows off the Wii, a console you control by waving a remote.",
 "Zinedine Zidane is sent off for a headbutt as Italy win the World Cup final in Berlin."
 ],
-"h": "Pluto loses its status as a planet.",
-"r": "My four digits add up to 8, and I end in 6.",
-"e": "2006: the Melbourne Commonwealth Games (Mar), the Wii unveiled at E3 (May), Zidane's headbutt as Italy won the World Cup (Jul), Pluto demoted (Aug), Discovery's night launch with Sunita Williams (Dec)."
+"h": "Google buys YouTube for $1.65 billion.",
+"r": "40x51+34=2005",
+"e": "2006: the first tweet (Mar), Zidane's headbutt (Jul), Pluto demoted (Aug), the Wii (E3 May, launch Nov). Google bought YouTube (Oct)."
 },
 {
 "y": 2022,
@@ -1109,34 +1119,34 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r36-1.jpg",
-"cat": "world"
+"cat": "money"
 },
 {
 "t": "img",
 "src": "media/r36-2.jpg",
-"cat": "aus"
+"cat": "disaster"
 },
 {
 "t": "video",
 "src": "media/r36-3.mp4",
-"cat": "tech",
+"cat": "space",
 "poster": "media/r36-3-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r36-4.jpg",
-"cat": "ent"
+"cat": "royal"
 }
 ],
 "c": [
 "Elon Musk buys Twitter for $44 billion.",
-"La Niña rains bring record floods to eastern Australia.",
+"Monsoon floods put a third of Pakistan under water.",
 "NASA's Artemis I sends an uncrewed Orion around the Moon.",
-"Harry Styles' 'As It Was' is the biggest song of the year."
+"Queen Elizabeth II celebrates 70 years on the throne with her Platinum Jubilee, waving from the palace balcony."
 ],
 "h": "Will Smith slaps Chris Rock at the Oscars.",
-"r": "Multiply my last two digits by 3, then subtract 4. You get 62.",
-"e": "2022: the Oscars slap (Mar), the eastern Australia floods, 'As It Was', Musk bought Twitter (Oct), Artemis I (Nov)."
+"r": "39x50+72=2032",
+"e": "2022: the Platinum Jubilee (Jun), the Pakistan floods (Aug), Musk bought Twitter (Oct), Artemis I (Nov). The Oscars slap (Mar)."
 },
 {
 "y": 1991,
@@ -1150,7 +1160,7 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r02-2.jpg",
-"cat": "aus"
+"cat": "disaster"
 },
 {
 "t": "img",
@@ -1165,13 +1175,13 @@ const GAME = [
 ],
 "c": [
 "The Gulf War: a coalition of 35 countries launches Operation Desert Storm to drive Iraq out of Kuwait.",
-"David Campese stars as the Wallabies win the Rugby World Cup at Twickenham.",
+"Mount Pinatubo in the Philippines erupts, one of the biggest eruptions of the century.",
 "This NeXT computer at CERN runs the world's first website, which opens to the public.",
 "'Hasta la vista, baby': Arnold Schwarzenegger's Terminator 2 is the year's biggest film."
 ],
 "h": "The Soviet Union doesn't make it to the end of this year.",
-"r": "In Roman numerals I'm written MCMXCI.",
-"e": "1991: the Desert Storm ground war (Feb), the Web went public (Aug), the Wallabies won the Rugby World Cup (Nov), Terminator 2 (Jul). Pinatubo erupted and the USSR dissolved (Dec)."
+"r": "31x83+38=1931",
+"e": "1991: Desert Storm (Jan–Feb), Pinatubo erupted (Jun), Terminator 2 (Jul), the Web went public (Aug). The USSR dissolved (Dec)."
 },
 {
 "y": 2004,
@@ -1179,23 +1189,23 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r14-1.jpg",
-"cat": "world"
+"cat": "disaster"
 },
 {
 "t": "img",
 "src": "media/r14-2.jpg",
-"cat": "aus"
+"cat": "sport"
 },
 {
 "t": "video",
 "src": "media/r14-3.mp4",
-"cat": "tech",
+"cat": "space",
 "poster": "media/r14-3-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r14-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
@@ -1205,7 +1215,7 @@ const GAME = [
 "Brian Lara scores 400 not out against England in Antigua, still the highest Test innings ever."
 ],
 "h": "Mark Zuckerberg launches Facebook from his Harvard dorm room.",
-"r": "Flip my last two digits and you get 40; all four of my digits add up to 6.",
+"r": "32x65-16=2084",
 "e": "2004: Spirit & Opportunity on Mars (Jan), Lara's 400 (Apr), Thorpe's Athens golds (Aug), the Boxing Day tsunami (Dec). Facebook also launched."
 },
 {
@@ -1214,13 +1224,13 @@ const GAME = [
 {
 "t": "video",
 "src": "media/r20-1.mp4",
-"cat": "world",
+"cat": "disaster",
 "poster": "media/r20-1-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r20-2.jpg",
-"cat": "aus"
+"cat": "world"
 },
 {
 "t": "img",
@@ -1230,18 +1240,18 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r20-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
 "Rescuers scrub oil off birds after the Deepwater Horizon spill in the Gulf of Mexico.",
-"16-year-old Jessica Watson sails into Sydney after sailing solo around the world.",
+"Dubai's Burj Khalifa opens as the world's tallest building, 828 metres high.",
 "The iPhone 4 arrives with FaceTime, and 'Antennagate'.",
 "Sachin Tendulkar scores the first-ever double century in a one-day international."
 ],
 "h": "Spain win the World Cup for the first time.",
-"r": "Add 25 to me and divide by 5: you get 407.",
-"e": "2010: Sachin's ODI 200 (Feb), Deepwater Horizon (Apr), Jessica Watson home (May), the iPhone 4 (Jun), vuvuzelas at the South Africa World Cup (Jun–Jul)."
+"r": "35x50-90=2018",
+"e": "2010: the Burj Khalifa opened (Jan), Sachin's 200 (Feb), Deepwater Horizon (Apr), the iPhone 4 (Jun). Spain won the World Cup (Jul)."
 },
 {
 "y": 2019,
@@ -1254,13 +1264,13 @@ const GAME = [
 },
 {
 "t": "img",
-"src": "media/r31-2.jpg",
-"cat": "aus"
+"src": "media/r31-2.png",
+"cat": "tech"
 },
 {
 "t": "img",
 "src": "media/r31-3.jpg",
-"cat": "tech"
+"cat": "science"
 },
 {
 "t": "img",
@@ -1270,13 +1280,13 @@ const GAME = [
 ],
 "c": [
 "Fire tears through Notre-Dame cathedral in Paris, bringing down its famous spire. Drones survey the damage.",
-"Ash Barty wins the French Open and becomes world No. 1.",
+"Google says its Sycamore quantum computer solved in minutes a sum that would take a supercomputer 10,000 years.",
 "Scientists reveal the first-ever picture of a black hole.",
 "Avengers: Endgame becomes the highest-grossing film of all time."
 ],
 "h": "England beat New Zealand in a Super Over to win their first Cricket World Cup.",
-"r": "I am 44 squared plus 83. (Hint: 44 × 44 = 1,936)",
-"e": "2019: the Notre-Dame fire (Apr), Greta Thunberg's school strikes, the first black hole image (Apr), Endgame (Apr), Barty's French Open (Jun)."
+"r": "44x44+83=2075",
+"e": "2019: the black hole picture (Apr), Notre-Dame burned (Apr), Endgame (Apr), Google's quantum computer (Oct). England's Cricket World Cup (Jul)."
 },
 {
 "y": 2026,
@@ -1284,18 +1294,18 @@ const GAME = [
 {
 "t": "video",
 "src": "media/r40-1.mp4",
-"cat": "world",
+"cat": "sport",
 "poster": "media/r40-1-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r40-2.jpg",
-"cat": "aus"
+"cat": "sport"
 },
 {
 "t": "img",
 "src": "media/r40-3.jpg",
-"cat": "tech"
+"cat": "space"
 },
 {
 "t": "img",
@@ -1305,13 +1315,13 @@ const GAME = [
 ],
 "c": [
 "Mexico City parties after a win at the first 48-team World Cup.",
-"Adelaide Oval lights up green and gold as the Socceroos play at the World Cup.",
+"Milan and Cortina d'Ampezzo host the Winter Olympics in Italy.",
 "Artemis II flies four astronauts around the Moon, the first crewed lunar trip in over 50 years.",
 "Bad Bunny headlines the Super Bowl halftime show."
 ],
-"h": "Milan and Cortina host the Winter Olympics.",
-"r": "My four digits add up to 10, and I end in 6.",
-"e": "2026: Bad Bunny's halftime show (Feb), Artemis II (Apr), the 48-team World Cup with the Socceroos (Jun–Jul), America's 250th (Jul)."
+"h": "The United States celebrates its 250th birthday on the Fourth of July.",
+"r": "44x48-66=2028",
+"e": "2026: Bad Bunny's halftime show (Feb), the Milan–Cortina Winter Olympics (Feb), Artemis II (Apr), the 48-team World Cup (Jun–Jul)."
 },
 {
 "y": 2013,
@@ -1319,13 +1329,13 @@ const GAME = [
 {
 "t": "video",
 "src": "media/r24-1.mp4",
-"cat": "world",
+"cat": "science",
 "poster": "media/r24-1-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r24-2.jpg",
-"cat": "aus"
+"cat": "disaster"
 },
 {
 "t": "img",
@@ -1335,18 +1345,18 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r24-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
 "A meteor explodes over Chelyabinsk, Russia, injuring about 1,500 people.",
-"Baz Luhrmann's The Great Gatsby, shot in Sydney, premieres.",
+"Typhoon Haiyan, one of the strongest storms ever recorded, devastates the Philippines.",
 "Sony launches the PlayStation 4.",
-"Beyoncé tours as 'Mrs Carter' and drops a surprise album overnight."
+"Andy Murray ends Britain's 77-year wait for a men's Wimbledon champion."
 ],
-"h": "Andy Murray ends Britain's 77-year wait for a men's Wimbledon champion.",
-"r": "I am 33 × 61.",
-"e": "2013: the Chelyabinsk meteor (Feb), The Great Gatsby (May), the PS4 (Nov), Beyoncé's surprise album (Dec)."
+"h": "'Selfie' is named word of the year.",
+"r": "38x52-37=2073",
+"e": "2013: the Chelyabinsk meteor (Feb), Murray's Wimbledon (Jul), Typhoon Haiyan (Nov), the PS4 (Nov). 'Selfie' was word of the year."
 },
 {
 "y": 2021,
@@ -1359,43 +1369,42 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r34-2.jpg",
-"cat": "aus"
+"cat": "space"
 },
 {
 "t": "video",
 "src": "media/r34-3.mp4",
-"cat": "tech",
+"cat": "space",
 "poster": "media/r34-3-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r34-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
 "Rioters storm the US Capitol.",
-"Swimmer Emma McKeon wins seven medals at the Tokyo Olympics, the most by an Australian at a single Games.",
+"Billionaires race to space: Richard Branson and Jeff Bezos fly on their own rockets.",
 "The Ingenuity helicopter makes the first powered flight on another planet. Listen to it hum on Mars!",
-"Olivia Rodrigo's 'Drivers License' breaks streaming records."
+"A year late, Italy beat England on penalties at Wembley to win football's European Championship."
 ],
 "h": "Facebook renames itself Meta.",
-"r": "Double my last two digits and add 7. You get 49.",
-"e": "2021: the Capitol riot (Jan), Drivers License (Jan), Ingenuity's first flight (Apr), Emma McKeon's seven Tokyo medals (Jul–Aug), Facebook became Meta (Oct)."
+"r": "34x51+83=2027",
+"e": "2021: the Capitol riot (Jan), Ingenuity's flight (Apr), Italy's Euro win (Jul), Branson and Bezos in space (Jul). Facebook became Meta (Oct)."
 },
 {
 "y": 1995,
 "m": [
 {
-"t": "video",
-"src": "media/r05-1.mp4",
-"cat": "world",
-"poster": "media/r05-1-poster.jpg"
+"t": "img",
+"src": "media/r05-1.jpg",
+"cat": "disaster"
 },
 {
 "t": "img",
 "src": "media/r05-2.jpg",
-"cat": "aus"
+"cat": "tech"
 },
 {
 "t": "img",
@@ -1409,14 +1418,14 @@ const GAME = [
 }
 ],
 "c": [
-"A US president speaks to the nation after the Oklahoma City bombing.",
-"Newcastle teenagers Silverchair release their debut album 'Frogstomp', and 'Tomorrow' tops the US rock charts.",
+"A huge earthquake devastates the Japanese city of Kobe.",
+"Sony's PlayStation goes on sale in America and Europe and changes video games for ever.",
 "Microsoft launches a new Windows with a brand-new 'Start' button.",
 "Friends is TV's hottest show, and 'The Rachel' haircut is everywhere."
 ],
 "h": "Toy Story becomes the first fully computer-animated feature film.",
-"r": "Multiply my last two digits by 3, then subtract 4. You get 281.",
-"e": "1995: the Oklahoma City bombing (Apr), Silverchair's 'Frogstomp' (Mar), Windows 95 (Aug), Friends mania. Also eBay was founded."
+"r": "47x50-55=1935",
+"e": "1995: the Kobe earthquake (Jan), the PlayStation in the West (Sep), Windows 95 (Aug), Friends mania. Toy Story opened (Nov)."
 },
 {
 "y": 2016,
@@ -1430,7 +1439,7 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r28-2.jpg",
-"cat": "aus"
+"cat": "sport"
 },
 {
 "t": "img",
@@ -1440,18 +1449,18 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r28-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
 "The European Commission's president reacts as Britain votes to leave the EU.",
-"The worst coral bleaching on record hits the Great Barrier Reef.",
+"Rio de Janeiro hosts the first Olympics in South America.",
 "Everyone is out hunting Pokémon on their phones in Pokémon Go.",
 "5000–1 outsiders Leicester City, managed by Claudio Ranieri, win the Premier League."
 ],
-"h": "Rio de Janeiro hosts the first Olympics in South America.",
-"r": "Half of me is 1,008.",
-"e": "2016: reef bleaching (Mar), Leicester City champions (May), the Brexit vote (Jun), the Pokémon Go craze (Jul). Also the Rio Olympics."
+"h": "Samsung recalls its Galaxy Note 7 phones because their batteries catch fire.",
+"r": "39x57+27=2015",
+"e": "2016: Leicester's title (May), Brexit (Jun), Pokémon Go (Jul), the Rio Olympics (Aug). The Galaxy Note 7 recall (Sep)."
 },
 {
 "y": 2002,
@@ -1459,18 +1468,18 @@ const GAME = [
 {
 "t": "video",
 "src": "media/r12-1.mp4",
-"cat": "world",
+"cat": "royal",
 "poster": "media/r12-1-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r12-2.jpg",
-"cat": "aus"
+"cat": "disaster"
 },
 {
 "t": "img",
 "src": "media/r12-3.jpg",
-"cat": "tech"
+"cat": "money"
 },
 {
 "t": "img",
@@ -1481,12 +1490,12 @@ const GAME = [
 "c": [
 "Concorde and the Red Arrows fly over London for the Queen's Golden Jubilee.",
 "Bombings at Bali nightclubs kill 202 people, including 88 Australians.",
-"iRobot's Roomba robot vacuum cleaner goes on sale.",
+"Euro notes and coins arrive in 12 European countries, replacing the franc, the mark and the lira.",
 "Tobey Maguire's Spider-Man becomes the first film to take $100 million in its opening weekend."
 ],
 "h": "Brazil win the World Cup in Japan and South Korea.",
-"r": "In Roman numerals I'm written MMII.",
-"e": "2002: euro notes & coins arrived (Jan), the Golden Jubilee (Jun), Spider-Man (May), the Roomba (Sep), the Bali bombings (Oct)."
+"r": "35x55+17=2082",
+"e": "2002: euro notes & coins (Jan), Spider-Man (May), the Golden Jubilee (Jun), the Bali bombings (Oct). Brazil won the World Cup (Jun)."
 },
 {
 "y": 2024,
@@ -1494,34 +1503,34 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r38-1.jpg",
-"cat": "world"
+"cat": "sport"
 },
 {
 "t": "img",
 "src": "media/r38-2.jpg",
-"cat": "aus"
+"cat": "world"
 },
 {
 "t": "img",
 "src": "media/r38-3.jpg",
-"cat": "tech"
+"cat": "money"
 },
 {
 "t": "video",
 "src": "media/r38-4.mp4",
-"cat": "ent",
+"cat": "sport",
 "poster": "media/r38-4-poster.jpg"
 }
 ],
 "c": [
 "Paris hosts the Olympics, opening with a parade of boats along the Seine.",
-"Australia wins a record 18 gold medals at the Olympics.",
+"Notre-Dame cathedral in Paris reopens, five years after the fire.",
 "AI chip maker Nvidia, led by Jensen Huang, becomes the world's most valuable company.",
 "India win cricket's T20 World Cup, and fans pour into the streets to celebrate."
 ],
 "h": "A faulty CrowdStrike update crashes millions of Windows PCs worldwide, grounding flights and taking banks offline.",
-"r": "I am 44 × 46.",
-"e": "2024: Nvidia became the world's most valuable company (Jun), India won the T20 World Cup (Jun), the Paris Olympics (Jul–Aug) and Australia's 18 golds."
+"r": "45x46-46=2034",
+"e": "2024: Nvidia the most valuable company (Jun), India's T20 World Cup (Jun), the Paris Olympics (Jul–Aug), Notre-Dame reopened (Dec). The CrowdStrike outage (Jul)."
 },
 {
 "y": 1996,
@@ -1529,34 +1538,33 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r06-1.jpg",
-"cat": "world"
+"cat": "science"
 },
 {
 "t": "img",
 "src": "media/r06-2.jpg",
-"cat": "aus"
+"cat": "disaster"
 },
 {
-"t": "video",
-"src": "media/r06-3.mp4",
-"cat": "tech",
-"poster": "media/r06-3-poster.jpg"
+"t": "img",
+"src": "media/r06-3.jpg",
+"cat": "tech"
 },
 {
 "t": "img",
 "src": "media/r06-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
 "Dolly the sheep is born, the first mammal cloned from an adult cell.",
 "After the Port Arthur massacre in Tasmania, Australia hands in its guns in a famous buyback.",
-"NASA launches Mars Pathfinder, which will put the first rover on Mars.",
+"The Tamagotchi digital pet goes on sale in Japan and becomes a worldwide craze.",
 "Arjuna Ranatunga's Sri Lanka beat Australia in Lahore to win the Cricket World Cup."
 ],
 "h": "Atlanta hosts the Olympic Games.",
-"r": "My four digits add up to 25, and I end in 6.",
-"e": "1996: the Port Arthur massacre (Apr), Dolly the sheep born (Jul), Sri Lanka's Cricket World Cup (Mar), Mars Pathfinder launched (Dec)."
+"r": "35x98-34=1995",
+"e": "1996: Port Arthur (Apr) and the gun buyback, Sri Lanka's World Cup (Mar), Dolly born (Jul), the Tamagotchi (Nov)."
 },
 {
 "y": 2001,
@@ -1570,7 +1578,7 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r11-2.jpg",
-"cat": "aus"
+"cat": "ent"
 },
 {
 "t": "img",
@@ -1585,13 +1593,13 @@ const GAME = [
 ],
 "c": [
 "A US president addresses the nation on the evening of the September 11 attacks.",
-"Nicole Kidman stars in Baz Luhrmann's Moulin Rouge!",
+"Harry Potter and the Philosopher's Stone, the first Harry Potter film, hits cinemas.",
 "Apple launches the iPod: '1,000 songs in your pocket'.",
 "Kylie Minogue's 'Can't Get You Out of My Head' tops the charts around the world."
 ],
-"h": "The first Harry Potter film hits cinemas.",
-"r": "I am 29 × 69.",
-"e": "2001: Moulin Rouge! (May), Can't Get You Out of My Head (Sep), 9/11 (Sep), the first iPod (Oct), Harry Potter and the Philosopher's Stone (Nov)."
+"h": "Microsoft launches Windows XP.",
+"r": "32x50+81=2081",
+"e": "2001: 9/11 (Sep), the iPod (Oct), Windows XP (Oct), the first Harry Potter film (Nov), Kylie everywhere."
 },
 {
 "y": 2011,
@@ -1599,13 +1607,13 @@ const GAME = [
 {
 "t": "video",
 "src": "media/r21-1.mp4",
-"cat": "world",
+"cat": "disaster",
 "poster": "media/r21-1-poster.jpg"
 },
 {
 "t": "img",
 "src": "media/r21-2.jpg",
-"cat": "aus"
+"cat": "disaster"
 },
 {
 "t": "img",
@@ -1615,18 +1623,18 @@ const GAME = [
 {
 "t": "img",
 "src": "media/r21-4.jpg",
-"cat": "ent"
+"cat": "sport"
 }
 ],
 "c": [
 "Tokyo shakes as a magnitude-9 earthquake hits Japan.",
-"Floodwaters swamp Brisbane after weeks of record rain.",
+"An earthquake brings down Christchurch Cathedral's spire in New Zealand.",
 "Apple's iPhone 4S arrives with Siri, a voice assistant you can simply talk to.",
 "MS Dhoni hits a six to win the Cricket World Cup for India in Mumbai, and the whole country parties all night."
 ],
 "h": "Prince William marries Kate Middleton.",
-"r": "In Roman numerals I'm written MMXI.",
-"e": "2011: the Brisbane floods (Jan), the Tōhoku earthquake & Fukushima (Mar), India's Cricket World Cup (Apr), Siri arrived on the iPhone 4S (Oct). Also the Arab Spring."
+"r": "42x46+19=2017",
+"e": "2011: the Christchurch earthquake (Feb), Japan's earthquake (Mar), India's World Cup (Apr), Siri (Oct). William married Kate (Apr)."
 }
 ];
 
@@ -1656,9 +1664,25 @@ const stage=document.getElementById('stage'), dotsWrap=document.getElementById('
 let current=-1, timerId=null;
 const revealed = GAME.map(()=>false);      // answer shown?
 // All clues are shown from the start: clue N describes Exhibit N.
-const CATS={world:['🌍','World'],aus:['🇦🇺','Australia'],tech:['💻','Tech'],ent:['🎬','Entertainment']};
+const CATS={world:['🌍','World'],aus:['🇦🇺','Australia'],tech:['💻','Tech & IT'],ent:['🎬','Entertainment'],sport:['🏆','Sport'],science:['🔬','Science'],space:['🚀','Space'],royal:['👑','Royals'],disaster:['🌪','Disaster'],money:['📈','Markets']};
 const catTag=c=>CATS[c]?`<span class="cat cat-${c}">${CATS[c][0]} ${CATS[c][1]}</span>`:'';
 const esc = s => String(s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+
+// Clue 5: draw a sum like 45x44+39=2018 as matchsticks (seven-segment digits).
+const SEGXY=[[3,1,17,1],[19,3,19,17],[19,21,19,35],[3,37,17,37],[1,21,1,35],[1,3,1,17],[3,19,17,19]];
+const DIG={0:[0,1,2,3,4,5],1:[1,2],2:[0,1,6,4,3],3:[0,1,6,2,3],4:[5,6,1,2],5:[0,5,6,2,3],6:[0,5,6,4,3,2],7:[0,1,2],8:[0,1,2,3,4,5,6],9:[0,1,2,3,5,6]};
+const OPXY={'+':[[2,19,18,19],[10,11,10,27]],'-':[[2,19,18,19]],'x':[[4,12,16,26],[16,12,4,26]],'=':[[2,14,18,14],[2,24,18,24]]};
+function matchSVG(s){
+  let x=2, out='';
+  const stick=(l,dx)=>`<line x1="${l[0]+dx}" y1="${l[1]}" x2="${l[2]+dx}" y2="${l[3]}" stroke="#d9a55b" stroke-width="3" stroke-linecap="round"/><circle cx="${l[2]+dx}" cy="${l[3]}" r="2.6" fill="#c0392b"/>`;
+  for(const ch of s){
+    const lines = ch in DIG ? DIG[ch].map(k=>SEGXY[k]) : (OPXY[ch]||[]);
+    const one = ch==='1';                       // a lone "1" sits snug against its neighbours
+    out += lines.map(l=>stick(l,one?x-12:x)).join('');
+    x += one ? 15 : ch in DIG ? 27 : 25;
+  }
+  return `<svg class="sticks" viewBox="0 -2 ${x} 42" role="img" aria-label="Matchstick sum">${out}</svg>`;
+}
 
 function mediaHTML(m, k){
   const badge = m.t==='video' ? '<span class="badge">🔊 Sound clip</span><div class="play"><span>▶ Click to play with sound</span></div>' : m.t==='gif' ? '<span class="badge">GIF</span>' : '';
@@ -1675,12 +1699,12 @@ function buildSlides(){
     <div class="sheet intro">
       <div class="kicker">★ Special Edition · 1990 – 2026 ★</div>
       <h1>Identify the <span>Year</span></h1>
-      <p class="lead">Every round is a page torn from history, with plenty from home in Australia. Study the photos, clips and clues, then shout out the <b>year</b> it all happened. Everything is from <b>1990 to 2026</b>, so you lived through all of it!</p>
+      <p class="lead">Every round is a page torn from history. Study the photos, clips and clues, then shout out the <b>year</b> it all happened. Everything is from <b>1990 to 2026</b>, so you lived through all of it!</p>
       <ul class="rules">
         <li><b>👆 Add players first:</b> use <b>＋ Add Player</b> on the score card above and type each name. Any number of players fits.</li>
-        <li><b>🗞 Four desks per round:</b> 🌍 World, 🇦🇺 Australia, 💻 Tech and 🎬 Entertainment news.</li>
-        <li><b>📷 Exhibits:</b> each round has four numbered exhibits, including a 🔊 video clip with sound. Click any exhibit to enlarge or play it (turn your speakers up!).</li>
-        <li><b>📰 Clues:</b> all five clues are on show from the start. Clue 1 goes with Exhibit 1, clue 2 with Exhibit 2, and so on. <b>Clue 5</b> has no exhibit: it's a 🧮 maths riddle that works out to the year.</li>
+        <li><b>🗞 Top headlines only:</b> world news, tech &amp; IT, sport, science and entertainment that made front pages around the globe.</li>
+        <li><b>📷 Exhibits:</b> each round has four numbered exhibits, some with a 🔊 video clip. Click any exhibit to enlarge or play it (turn your speakers up!).</li>
+        <li><b>📰 Clues:</b> all five clues are on show from the start. Clue 1 goes with Exhibit 1, clue 2 with Exhibit 2, and so on. <b>Clue 5</b> has no exhibit: it's a 🔥 matchstick puzzle. Move one match to fix the sum, and the answer is the year.</li>
         <li><b>⏱ ${TIMER_SECONDS} seconds</b> per round. The timer starts when the round appears.</li>
         <li><b>💡 Hint</b> reveals the year's biggest headline, a story that isn't in any of the clues. <b>🗓 Reveal Year</b> stamps the answer, and tells the story behind it.</li>
         <li><b>Scoring:</b> the host gives points with the small + and − next to each name. Suggestion: 3 pts for the exact year (2 if you used the hint), 1 pt for ±1 year.</li>
@@ -1704,7 +1728,7 @@ function buildSlides(){
         <h2 class="qtitle">What <em>year</em> was this?</h2>
         <p class="qsub">Each numbered clue matches the exhibit with the same number. Everything happened in the same year.</p>
         <div class="wall" style="--n:${n}">${q.m.map(mediaHTML).join('')}</div>
-        <div class="clips">${q.c.map((c,k)=>`<div class="clip" data-clip="${k}"><span class="n">${k+1}</span><span>${catTag((q.m[k]||{}).cat)}${esc(c)}</span></div>`).join('')}<div class="clip riddle" data-clip="${q.c.length}"><span class="n">${q.c.length+1}</span><span><span class="cat cat-riddle">🧮 Maths riddle</span>${esc(q.r)}</span></div></div>
+        <div class="clips">${q.c.map((c,k)=>`<div class="clip" data-clip="${k}"><span class="n">${k+1}</span><span>${catTag((q.m[k]||{}).cat)}${esc(c)}</span></div>`).join('')}<div class="clip riddle" data-clip="${q.c.length}"><span class="n">${q.c.length+1}</span><span><span class="cat cat-riddle">🔥 Matchstick puzzle</span>Move <b>one</b> matchstick to make this sum correct. The corrected answer is the year.</span>${matchSVG(q.r)}</div></div>
         <div class="actions">
           <button class="act hint" data-a="hint">💡 Hint</button>
           <button class="act answer" data-a="answer">🗓 Reveal Year</button>
@@ -1750,6 +1774,8 @@ function revealAnswer(i){
   s.querySelector('[data-ans]').classList.add('show');
   revealed[i]=true; stopTimer(); markDots();
   const fb=s.querySelector('[data-fb]'); fb.textContent='';
+  s.classList.remove('urgent','timesup');
+  sfx.stamp(); setTimeout(sfx.fanfare,250); setTimeout(()=>confetti(s.querySelector('.stampyear')),120);
 }
 function openLightbox(p){
   const media=p.querySelector('img,video'); if(!media) return;
@@ -1777,17 +1803,21 @@ function markDots(){
 }
 
 /* ---------- timer ---------- */
-function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } stage.querySelectorAll('.slide.urgent').forEach(x=>x.classList.remove('urgent')); }
 function startTimer(i){
   stopTimer();
   const s=slideEl(i), wrap=s.querySelector('[data-timer]'), dial=wrap.querySelector('.dial'), num=dial.querySelector('b'), fb=s.querySelector('[data-fb]');
   let left=TIMER_SECONDS;
   const paint=()=>{ num.textContent=left; dial.style.setProperty('--p', left/TIMER_SECONDS*100);
-    wrap.classList.toggle('warn',left<=10&&left>0); wrap.classList.toggle('done',left<=0); };
+    wrap.classList.toggle('warn',left<=10&&left>0); wrap.classList.toggle('done',left<=0);
+    s.classList.toggle('urgent',left<=10&&left>0&&!revealed[i]); };
+  s.classList.remove('timesup');
   fb.textContent='';
   if(revealed[i]){ left=0; paint(); wrap.classList.remove('done'); return; }
   paint();
-  timerId=setInterval(()=>{ left--; paint(); if(left<=0){ stopTimer(); fb.textContent="⏱ Time's up! Lock in your answers."; } },1000);
+  timerId=setInterval(()=>{ left--; paint();
+    if(left>0 && left<=10) sfx.tick(left);
+    if(left<=0){ stopTimer(); sfx.buzzer(); s.classList.add('timesup'); fb.textContent="⏱ Time's up! Lock in your answers."; } },1000);
 }
 
 /* ---------- navigation ---------- */
@@ -1803,7 +1833,7 @@ function showSlide(i){
   nextBtn.textContent= i===GAME.length-1 ? 'Final Scores ›' : isTally ? 'Done' : 'Next ›';
   progress.textContent= isIntro ? 'Instructions' : isTally ? 'Final Scores' : `Round ${i+1} / ${GAME.length}`;
   document.getElementById('scorecard').classList.toggle('tally-mode',isTally);
-  if(isTally) renderTally();
+  if(isTally){ renderTally(); setTimeout(()=>{ sfx.fanfare(); confetti(document.getElementById('winnerName')); }, 300+players.length*180); }
   if(i>=0 && i<GAME.length) startTimer(i);
   markDots();
   window.scrollTo({top:0});
@@ -1822,16 +1852,62 @@ document.addEventListener('keydown',e=>{
   }
 });
 
+/* ---------- sound effects (synthesised, no files) + confetti ---------- */
+let muted=false; try{ muted=localStorage.getItem('ity-muted')==='1'; }catch(e){}
+let actx=null;
+function ac(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } if(actx.state==='suspended') actx.resume(); return actx; }
+document.addEventListener('pointerdown',()=>ac(),{once:true});
+function tone(f,dur,type='sine',vol=.2,when=0,slideTo){
+  if(muted) return; const c=ac(); if(!c) return;
+  const t=c.currentTime+when, o=c.createOscillator(), g=c.createGain();
+  o.type=type; o.frequency.setValueAtTime(f,t); if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+.05);
+}
+const sfx={
+  tick:left=>{ tone(left<=3?1400:900,.05,'square',left<=3?.09:.05); if(left<=3) tone(left<=3?700:450,.08,'sine',.12,.0); },
+  buzzer:()=>{ tone(150,.9,'sawtooth',.13,0,90); tone(155,.9,'square',.06,0,92); },
+  stamp:()=>{ tone(120,.25,'sine',.55,0,45); tone(2400,.05,'triangle',.05); },
+  fanfare:()=>{ [[523,0],[659,.11],[784,.22],[1047,.33]].forEach(([f,w])=>tone(f,.18,'triangle',.16,w)); tone(1047,.8,'triangle',.14,.45); tone(784,.8,'sine',.08,.45); tone(1319,.8,'sine',.06,.45); },
+  point:()=>{ tone(880,.08,'triangle',.12); tone(1320,.12,'triangle',.1,.07); },
+};
+const muteBtn=document.getElementById('muteBtn');
+function paintMute(){ muteBtn.textContent=muted?'🔇':'🔊'; muteBtn.title=muted?'Sound effects off':'Sound effects on'; }
+muteBtn.onclick=()=>{ muted=!muted; try{ localStorage.setItem('ity-muted',muted?'1':'0'); }catch(e){} paintMute(); if(!muted) sfx.point(); };
+paintMute();
+
+const cv=document.getElementById('confetti'), cx=cv.getContext('2d'); let bits=[], confRAF=null;
+function confetti(from){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  const r=from?from.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0}, ox=r.left+r.width/2, oy=r.top+r.height/2;
+  const cols=['#c0392b','#c9a227','#1f6f78','#2b2118','#e67e22','#ffffff'];
+  for(let n=0;n<180;n++){ const a=Math.random()*Math.PI*2, v=4+Math.random()*9;
+    bits.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,w:5+Math.random()*6,h:3+Math.random()*4,rot:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[n%cols.length],life:0}); }
+  if(!confRAF) confRAF=requestAnimationFrame(confStep);
+}
+function confStep(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  bits=bits.filter(b=>b.life<170 && b.y<innerHeight+30);
+  for(const b of bits){ b.life++; b.vy+=.28; b.vx*=.985; b.x+=b.vx; b.y+=b.vy; b.rot+=b.vr;
+    cx.save(); cx.translate(b.x,b.y); cx.rotate(b.rot); cx.globalAlpha=Math.min(1,(170-b.life)/40); cx.fillStyle=b.c; cx.fillRect(-b.w/2,-b.h/2,b.w,b.h); cx.restore(); }
+  confRAF=bits.length?requestAnimationFrame(confStep):(cx.clearRect(0,0,innerWidth,innerHeight),null);
+}
+
 /* ---------- scorecard (saved in this browser) ---------- */
 let players;
 try{ players=JSON.parse(localStorage.getItem('ity-players')) }catch(e){}
 if(!Array.isArray(players)||!players.length) players=[{name:'',score:0},{name:'',score:0}];
 function save(){ try{ localStorage.setItem('ity-players',JSON.stringify(players)); }catch(e){} }
 const playersEl=document.getElementById('players');
-function renderPlayers(){
+/* Live leaderboard: rows are kept in score order and slide (FLIP) to their new places when scores change. */
+function rankOrder(){ return players.map((p,i)=>i).sort((a,b)=>players[b].score-players[a].score || a-b); }
+function renderPlayers(changed, delta){
   const max=Math.max(...players.map(p=>p.score),0);
+  const before=new Map(), oldRank=new Map();
+  playersEl.querySelectorAll('.player').forEach((el,r)=>{ if(el._p){ before.set(el._p, el.getBoundingClientRect()); oldRank.set(el._p, r); } });
   playersEl.innerHTML='';
-  players.forEach((p,i)=>{
+  rankOrder().forEach((i,r)=>{ const p=players[i];
     const el=document.createElement('div');
     el.className='player'+(p.score>0&&p.score===max?' lead':'');
     el.innerHTML=`<span class="pno"><span>${i+1}</span></span><input class="pname" value="${esc(p.name)}" placeholder="Player ${i+1}" aria-label="Player name"/>
@@ -1840,10 +1916,21 @@ function renderPlayers(){
     const inp=el.querySelector('.pname');
     inp.oninput=()=>{ p.name=inp.value; save(); };
     inp.onkeydown=e=>{ if(e.key==='Enter') inp.blur(); };
-    el.querySelector('.plus').onclick=()=>{ p.score++; save(); renderPlayers(); };
-    el.querySelector('.minus').onclick=()=>{ p.score--; save(); renderPlayers(); };
+    el.querySelector('.plus').onclick=()=>{ p.score++; save(); renderPlayers(p,1); sfx.point(); };
+    el.querySelector('.minus').onclick=()=>{ p.score--; save(); renderPlayers(p,-1); };
     el.querySelector('.pdel').onclick=()=>{ if(p.score===0||confirm(`Remove ${p.name||'Player '+(i+1)}?`)){ players.splice(i,1); save(); renderPlayers(); } };
+    el._p=p;
     playersEl.appendChild(el);
+    if(changed===p && delta){ const sc=el.querySelector('.score'); sc.classList.add('pop'); if(delta<0) sc.classList.add('neg'); }
+    if(oldRank.has(p) && oldRank.get(p)!==r){
+      const up=oldRank.get(p)>r, m=document.createElement('span');
+      m.className='moved'+(up?'':' down'); m.textContent=(up?'▲':'▼')+Math.abs(oldRank.get(p)-r); el.querySelector('.score').after(m);
+    }
+  });
+  playersEl.querySelectorAll('.player').forEach(el=>{
+    const a=before.get(el._p); if(!a) return;
+    const b=el.getBoundingClientRect(), dx=a.left-b.left, dy=a.top-b.top;
+    if(dx||dy) el.animate([{transform:`translate(${dx}px,${dy}px)`,background:'#fff4d6'},{transform:'none',background:'transparent'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});
   });
   document.getElementById('pcount').textContent=players.length===1?'1 player':`${players.length} players`;
   fitPhotos();
@@ -1868,6 +1955,7 @@ function renderTally(){
   const medals=['🥇','🥈','🥉'];
   list.forEach((p,i)=>{
     const r=document.createElement('div'); r.className='rankrow'+(p.score===top&&top>0?' first':'');
+    r.style.animation=`fade .45s ${(list.length-1-i)*.18}s both`;
     r.innerHTML=`<span class="rk">${medals[i]||'#'+(i+1)}</span><span class="nm">${esc(p.display)}</span><span class="sc">${p.score}</span>`;
     body.appendChild(r);
   });

@@ -13,19 +13,32 @@ def pair(y):  # two-digit factor pair closest to the square root
         if y % a == 0 and 10 <= y // a <= 99 and a >= 10: return a, y // a
     return None
 
+def tprop(y):  # a describable property of the last two digits
+    n = y % 100
+    if n > 1 and isprime(n): return 'prime number'
+    if n > 1 and math.isqrt(n) ** 2 == n: return 'square number'
+    return None
+def mult(y):  # a small divisor (not 2, 3, 5, 9 or 10, which are too easy) that pins the year down with the digit sum
+    for k in (4, 6, 7, 8, 11, 12, 13):
+        if y % k == 0 and [x for x in range(LO, HI + 1) if x % k == 0 and sum(digits(x)) == sum(digits(y))] == [y]: return k
+    return None
+
 # Each template: y -> (text, predicate) or None when it doesn't apply to y.
 T = [
  lambda y: (f"Double my last two digits and add 7. You get {2*(y%100)+7}.", lambda x, v=2*(y%100)+7: 2*(x%100)+7 == v) if y % 100 else None,
  lambda y: (f"I am {pair(y)[0]} × {pair(y)[1]}.", lambda x: x == y) if pair(y) else None,
  lambda y: (f"My four digits add up to {sum(digits(y))}, and I end in {y%10}.", lambda x, s=sum(digits(y)), e=y%10: sum(digits(x)) == s and x % 10 == e),
- lambda y: (f"I am 44 squared plus {y-1936}. (Hint: 44 × 44 = 1,936)", lambda x: x == y) if y < 2025 else (f"I am a perfect square: {math.isqrt(y)} × {math.isqrt(y)}.", lambda x: x == y) if math.isqrt(y)**2 == y else None,
  lambda y: (f"I'm a prime number, and my digits add up to {sum(digits(y))}.", lambda x, s=sum(digits(y)): isprime(x) and sum(digits(x)) == s) if isprime(y) else None,
  lambda y: (f"Multiply my last two digits by 3, then subtract 4. You get {3*(y%100)-4}.", lambda x, v=3*(y%100)-4: 3*(x%100)-4 == v) if y % 100 > 1 else None,
- lambda y: (f"Half of me is {y//2:,}.", lambda x: x == y) if y % 2 == 0 else None,
+ lambda y: (f"My last two digits make a {tprop(y)}, and all four of my digits add up to {sum(digits(y))}.",
+            lambda x, p=tprop(y), s=sum(digits(y)): tprop(x) == p and sum(digits(x)) == s) if tprop(y) else None,
+ lambda y: (f"Multiply my last two digits together and you get {(y//10%10)*(y%10)}; add all four of my digits and you get {sum(digits(y))}.",
+            lambda x, p=(y//10%10)*(y%10), s=sum(digits(y)): (x//10%10)*(x%10) == p and sum(digits(x)) == s) if y % 10 and y//10 % 10 else None,
+ lambda y: (f"I'm a multiple of {mult(y)}, and my digits add up to {sum(digits(y))}.",
+            lambda x, k=mult(y), s=sum(digits(y)): x % k == 0 and sum(digits(x)) == s) if mult(y) else None,
  lambda y: (f"In Roman numerals I'm written {roman(y)}.", lambda x: x == y),
  lambda y: (f"Flip my last two digits and you get {str(y%100).zfill(2)[::-1]}; all four of my digits add up to {sum(digits(y))}.",
             lambda x, r=str(y%100).zfill(2)[::-1], s=sum(digits(y)): str(x%100).zfill(2)[::-1] == r and sum(digits(x)) == s) if (y % 100) % 11 else None,
- lambda y: (f"Add 25 to me and divide by 5: you get {(y+25)//5}.", lambda x: x == y) if y % 5 == 0 else None,
 ]
 
 def options(y):
