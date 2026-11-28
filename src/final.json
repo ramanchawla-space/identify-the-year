@@ -27,12 +27,12 @@
   ],
   "c": [
    "Nelson Mandela, freed after 27 years in prison, tours the world. Listen to him speak.",
-   "INXS and Michael Hutchence tour the world with the album 'X' and 'Suicide Blonde'.",
-   "The Hubble Space Telescope is released into orbit, and then found to have a flawed mirror.",
-   "Home Alone: Kevin's family flies to Paris without him, and it becomes the year's biggest film."
+   "Nicole Kidman stars opposite Tom Cruise in Days of Thunder, and they marry on Christmas Eve.",
+   "Nintendo's 16-bit Super Famicom (the Super Nintendo) goes on sale in Japan with Super Mario World.",
+   "Pavarotti's 'Nessun Dorma' becomes the anthem of the World Cup in Italy, won by West Germany."
   ],
-  "h": "Nelson Mandela walks free after 27 years in prison.",
-  "e": "1990: Mandela freed (Feb) and on a world tour (Jun), Hubble launched (Apr), INXS's 'X' tour, Home Alone (Nov). Germany also reunified (Oct)."
+  "h": "East and West Germany reunite after 45 years apart.",
+  "e": "1990: Mandela freed (Feb) and on a world tour (Jun), West Germany won the World Cup in Italy to 'Nessun Dorma' (Jul), the Super Famicom launched in Japan (Nov), Nicole Kidman married Tom Cruise (Dec). Germany also reunified (Oct)."
  },
  {
   "y": 1991,
@@ -136,7 +136,7 @@
    "Intel launches its very first Pentium processor.",
    "Steven Spielberg's Jurassic Park brings dinosaurs back to life and becomes the biggest film ever made (so far)."
   ],
-  "h": "Bill Clinton's first year in the White House.",
+  "h": "'And the winner is... Sydney!' Sydney wins the race to host the 2000 Olympics.",
   "e": "1993: Pentium launched (Mar), the Waco siege ended (Apr), Warne's 'Ball of the Century' (Jun), and Jurassic Park ruled the box office (Jun). Also the Oslo Accords handshake and Sydney winning the 2000 Olympics."
  },
  {
@@ -311,7 +311,7 @@
    "Governments and companies race to fix the 'Y2K bug' before midnight on New Year's Eve.",
    "'...Baby One More Time' makes Britney Spears a superstar."
   ],
-  "h": "The last year before the 'millennium bug' was due to strike.",
+  "h": "The euro is launched as the new currency of 11 European countries.",
   "e": "1999: the euro launched (Jan), Europe's total eclipse (Aug), Britney's breakthrough, Australia won the Cricket World Cup (Jun), Y2K preparations. Putin became acting president on 31 December."
  },
  {
@@ -449,10 +449,10 @@
    "A statue of Saddam Hussein is pulled down in Baghdad.",
    "A firestorm tears into Canberra's suburbs, destroying nearly 500 homes.",
    "The Space Shuttle Columbia crew speak from orbit, two weeks before the shuttle breaks up on re-entry.",
-   "The Return of the King premieres. It will win 11 Oscars."
+   "Captain Ricky Ponting smashes 140 not out as Australia thrash India in the Cricket World Cup final in Johannesburg."
   ],
   "h": "Concorde makes its final commercial flight.",
-  "e": "2003: the Canberra firestorm (Jan), Columbia lost (Feb), Saddam's statue toppled (Apr), The Return of the King (Dec). Also Jonny Wilkinson's World Cup drop goal in Sydney."
+  "e": "2003: the Canberra firestorm (Jan), Columbia lost (Feb), Saddam's statue toppled (Apr), Australia won the Cricket World Cup (Mar). Also Jonny Wilkinson's World Cup drop goal in Sydney."
  },
  {
   "y": 2004,
@@ -591,7 +591,7 @@
    "The very first Android phone goes on sale.",
    "Cricket's Indian Premier League plays its first season, and Shane Warne's Rajasthan Royals win it."
   ],
-  "h": "Beijing hosts the Olympics and Usain Bolt runs 9.69.",
+  "h": "The Large Hadron Collider, the world's biggest machine, is switched on near Geneva.",
   "e": "2008: the first IPL (Apr–Jun), Stephanie Rice's three golds at the Beijing Olympics (Aug), the first Android phone (Oct), Obama elected (Nov)."
  },
  {
@@ -797,12 +797,12 @@
   ],
   "c": [
    "Hurricane Sandy batters the US East Coast.",
-   "Gotye's 'Somebody That I Used to Know' hits No. 1 in America.",
+   "Sally Pearson wins the 100m hurdles gold for Australia at the London Olympics.",
    "Facebook lists on the Nasdaq stock exchange, valued at over $100 billion, the biggest tech share sale ever.",
    "'Gangnam Style' becomes the first YouTube video to reach a billion views."
   ],
-  "h": "London hosts the Olympics for a third time.",
-  "e": "2012: Gotye's US No. 1 (Apr), Facebook's Nasdaq listing (May), the London Olympics (Jul–Aug), Hurricane Sandy (Oct), Gangnam Style's billion views (Dec)."
+  "h": "Felix Baumgartner skydives from the edge of space and breaks the sound barrier.",
+  "e": "2012: Facebook's Nasdaq listing (May), the London Olympics and Sally Pearson's hurdles gold (Aug), Hurricane Sandy (Oct), Gangnam Style's billion views (Dec)."
  },
  {
   "y": 2013,
@@ -976,7 +976,7 @@
    "Everyone is out hunting Pokémon on their phones in Pokémon Go.",
    "5000–1 outsiders Leicester City, managed by Claudio Ranieri, win the Premier League."
   ],
-  "h": "Leicester City win the Premier League at 5000–1.",
+  "h": "Rio de Janeiro hosts the first Olympics in South America.",
   "e": "2016: reef bleaching (Mar), Leicester City champions (May), the Brexit vote (Jun), the Pokémon Go craze (Jul). Also the Rio Olympics."
  },
  {
@@ -1081,7 +1081,7 @@
    "Scientists reveal the first-ever picture of a black hole.",
    "Avengers: Endgame becomes the highest-grossing film of all time."
   ],
-  "h": "Notre-Dame cathedral in Paris catches fire.",
+  "h": "England beat New Zealand in a Super Over to win their first Cricket World Cup.",
   "e": "2019: the Notre-Dame fire (Apr), Greta Thunberg's school strikes, the first black hole image (Apr), Endgame (Apr), Barty's French Open (Jun)."
  },
  {
@@ -1116,7 +1116,7 @@
    "Zoom goes from 10 million to 300 million daily meeting users as offices, schools and family catch-ups move online.",
    "Bong Joon-ho's Parasite becomes the first film not in English to win the Best Picture Oscar."
   ],
-  "h": "'You're on mute' becomes the phrase of the year.",
+  "h": "Toilet paper flies off supermarket shelves as panic buying sweeps the world.",
   "e": "2020: the Black Summer bushfires (Jan), Parasite's Best Picture Oscar (Feb), COVID lockdowns (Mar) and the Zoom boom, SpaceX's Demo-2 (May)."
  },
  {
@@ -1221,7 +1221,7 @@
    "The James Webb Space Telescope releases its first pictures of the deep universe.",
    "Top Gun: Maverick flies past a billion dollars at the box office."
   ],
-  "h": "Lionel Messi finally wins the World Cup.",
+  "h": "The world's population passes 8 billion.",
   "e": "2022: Top Gun: Maverick (May), Kyrgios in the Wimbledon final (Jul), Webb's first images (Jul), NASA's DART hit an asteroid (Sep), Messi's World Cup in Qatar (Dec)."
  },
  {
@@ -1326,7 +1326,7 @@
    "AI chip maker Nvidia, led by Jensen Huang, becomes the world's most valuable company.",
    "India win cricket's T20 World Cup, and fans pour into the streets to celebrate."
   ],
-  "h": "A cargo ship knocks down Baltimore's Key Bridge.",
+  "h": "A faulty CrowdStrike update crashes millions of Windows PCs worldwide, grounding flights and taking banks offline.",
   "e": "2024: Nvidia became the world's most valuable company (Jun), India won the T20 World Cup (Jun), the Paris Olympics (Jul–Aug) and Australia's 18 golds."
  },
  {

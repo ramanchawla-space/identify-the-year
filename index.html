@@ -117,7 +117,8 @@
   .clip.locked::after{content:"Clue hidden — press 📰 Next Clue";color:var(--muted);font-family:Inter,sans-serif;font-size:.85rem}
   .clip.locked span:not(.n){display:none}
   .cat{display:inline-block;font-family:Inter,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-right:8px;vertical-align:2px;color:#fff}
-  .cat-world{background:var(--teal)}.cat-aus{background:#1a7a3a}.cat-tech{background:#3b4a8c}.cat-ent{background:#9a3a7a}
+  .cat-world{background:var(--teal)}.cat-aus{background:#1a7a3a}.cat-tech{background:#3b4a8c}.cat-ent{background:#9a3a7a}.cat-riddle{background:#b07d12}
+  .clip.riddle{grid-column:1/-1;background:#fff4d6;border-left-color:var(--gold)}
   .clip.fresh{animation:stamp .4s ease}
   .clip .match{display:none;margin-left:8px;font-family:Inter,sans-serif;font-size:.78rem;font-weight:800;color:var(--red);white-space:nowrap}
   .clip .match .cat{margin:0 0 0 4px}
@@ -224,7 +225,7 @@
 /* =========================================================================
    QUESTIONS — every year is between 1990 and 2026.
    y: answer year · m: media clues (img / gif / video) · c: headline clues
-   h: hint · e: answer explanation
+   h: hint (the year's biggest headline, not in any clue) · r: maths riddle (clue 5) · e: answer explanation
    ========================================================================= */
 const GAME = [
 {
@@ -258,7 +259,8 @@ const GAME = [
 "The final Space Shuttle mission lifts off.",
 "The last Harry Potter film premieres in London's Trafalgar Square."
 ],
-"h": "Double my last two digits and add 7. You get 29.",
+"h": "India win the Cricket World Cup at home.",
+"r": "Double my last two digits and add 7. You get 29.",
 "e": "2011: Cyclone Yasi (Feb), the royal wedding (Apr), the last shuttle launch (Jul), the final Harry Potter film (Jul)."
 },
 {
@@ -292,7 +294,8 @@ const GAME = [
 "Nintendo launches the Switch, a console you can take with you.",
 "Wonder Woman becomes a box-office smash."
 ],
-"h": "I'm a prime number, and my digits add up to 10.",
+"h": "'Despacito' becomes the most-watched video on YouTube.",
+"r": "I'm a prime number, and my digits add up to 10.",
 "e": "2017: the Federer–Nadal Australian Open final (Jan), the Nintendo Switch (Mar), Wonder Woman (Jun), the Great American Eclipse (Aug)."
 },
 {
@@ -324,10 +327,11 @@ const GAME = [
 "A statue of Saddam Hussein is pulled down in Baghdad.",
 "A firestorm tears into Canberra's suburbs, destroying nearly 500 homes.",
 "The Space Shuttle Columbia crew speak from orbit, two weeks before the shuttle breaks up on re-entry.",
-"The Return of the King premieres. It will win 11 Oscars."
+"Captain Ricky Ponting smashes 140 not out as Australia thrash India in the Cricket World Cup final in Johannesburg."
 ],
-"h": "I'm a prime number, and my digits add up to 5.",
-"e": "2003: the Canberra firestorm (Jan), Columbia lost (Feb), Saddam's statue toppled (Apr), The Return of the King (Dec). Also Jonny Wilkinson's World Cup drop goal in Sydney."
+"h": "Concorde makes its final commercial flight.",
+"r": "I'm a prime number, and my digits add up to 5.",
+"e": "2003: the Canberra firestorm (Jan), Columbia lost (Feb), Saddam's statue toppled (Apr), Australia won the Cricket World Cup (Mar). Also Jonny Wilkinson's World Cup drop goal in Sydney."
 },
 {
 "y": 1990,
@@ -356,12 +360,13 @@ const GAME = [
 ],
 "c": [
 "Nelson Mandela, freed after 27 years in prison, tours the world. Listen to him speak.",
-"INXS and Michael Hutchence tour the world with the album 'X' and 'Suicide Blonde'.",
-"The Hubble Space Telescope is released into orbit, and then found to have a flawed mirror.",
-"Home Alone: Kevin's family flies to Paris without him, and it becomes the year's biggest film."
+"Nicole Kidman stars opposite Tom Cruise in Days of Thunder, and they marry on Christmas Eve.",
+"Nintendo's 16-bit Super Famicom (the Super Nintendo) goes on sale in Japan with Super Mario World.",
+"Pavarotti's 'Nessun Dorma' becomes the anthem of the World Cup in Italy, won by West Germany."
 ],
-"h": "Double my last two digits and add 7. You get 187.",
-"e": "1990: Mandela freed (Feb) and on a world tour (Jun), Hubble launched (Apr), INXS's 'X' tour, Home Alone (Nov). Germany also reunified (Oct)."
+"h": "East and West Germany reunite after 45 years apart.",
+"r": "Double my last two digits and add 7. You get 187.",
+"e": "1990: Mandela freed (Feb) and on a world tour (Jun), West Germany won the World Cup in Italy to 'Nessun Dorma' (Jul), the Super Famicom launched in Japan (Nov), Nicole Kidman married Tom Cruise (Dec). Germany also reunified (Oct)."
 },
 {
 "y": 2022,
@@ -394,7 +399,8 @@ const GAME = [
 "The James Webb Space Telescope releases its first pictures of the deep universe.",
 "Top Gun: Maverick flies past a billion dollars at the box office."
 ],
-"h": "My four digits add up to 6, and I end in 2.",
+"h": "The world's population passes 8 billion.",
+"r": "My four digits add up to 6, and I end in 2.",
 "e": "2022: Top Gun: Maverick (May), Kyrgios in the Wimbledon final (Jul), Webb's first images (Jul), NASA's DART hit an asteroid (Sep), Messi's World Cup in Qatar (Dec)."
 },
 {
@@ -428,7 +434,8 @@ const GAME = [
 "Two Stanford students found a search engine called Google.",
 "Titanic wins 11 Oscars and Celine Dion's 'My Heart Will Go On' is everywhere."
 ],
-"h": "Half of me is 999.",
+"h": "France win the football World Cup on home soil.",
+"r": "Half of me is 999.",
 "e": "1998: Titanic's 11 Oscars (Mar), John Glenn's return to space (Oct), Google founded (Sep), the Sydney to Hobart tragedy (Dec). France also won the World Cup (Jul)."
 },
 {
@@ -462,7 +469,8 @@ const GAME = [
 "Tesla's shares soar until it is worth $1 trillion, and Elon Musk becomes the world's richest person.",
 "Squid Game becomes Netflix's biggest show ever."
 ],
-"h": "In Roman numerals I'm written MMXXI.",
+"h": "The 'Tokyo 2020' Olympics are held, a year late.",
+"r": "In Roman numerals I'm written MMXXI.",
 "e": "2021: Perseverance landed (Feb), Tesla hit $1 trillion (Oct), the Ever Given (Mar), Melbourne's lockdowns, Squid Game (Sep)."
 },
 {
@@ -496,7 +504,8 @@ const GAME = [
 "IBM's Deep Blue computer beats world chess champion Garry Kasparov.",
 "James Cameron's Titanic sails into cinemas and becomes the biggest film ever."
 ],
-"h": "Flip my last two digits and you get 79; all four of my digits add up to 26.",
+"h": "Hong Kong is handed back to China.",
+"r": "Flip my last two digits and you get 79; all four of my digits add up to 26.",
 "e": "1997: Deep Blue beat Kasparov (May), the Hong Kong handover (Jul), the Thredbo landslide (Jul), Titanic released (Dec). Michael Jordan's Bulls visited the White House (Apr) and won another title (Jun); Comet Hale-Bopp lit up the sky."
 },
 {
@@ -530,7 +539,8 @@ const GAME = [
 "Nokia's first mass-produced GSM mobile phone goes on sale, and the first-ever text message is sent.",
 "Euro Disney opens its gates outside Paris."
 ],
-"h": "I am 44 squared plus 56. (Hint: 44 × 44 = 1,936)",
+"h": "Barcelona hosts the Olympics and the 'Dream Team'.",
+"r": "I am 44 squared plus 56. (Hint: 44 × 44 = 1,936)",
 "e": "1992: the Cricket World Cup in Australia & NZ (Feb–Mar), Euro Disney opened (Apr), the Nokia 1011 went on sale (Nov), the Bush–Clinton–Perot debates (Oct) and the first text message: 'Merry Christmas' (Dec)."
 },
 {
@@ -564,7 +574,8 @@ const GAME = [
 "NASA readies Space Shuttle Discovery to return to flight, the first launch since the Columbia disaster.",
 "Star Wars: Revenge of the Sith completes the prequel trilogy."
 ],
-"h": "Multiply my last two digits by 3, then subtract 4. You get 11.",
+"h": "YouTube's very first video is uploaded.",
+"r": "Multiply my last two digits by 3, then subtract 4. You get 11.",
 "e": "2005: Revenge of the Sith (May), Discovery's Return to Flight (Jul), Hurricane Katrina (Aug), the Socceroos reached the World Cup (Nov). YouTube also launched."
 },
 {
@@ -598,7 +609,8 @@ const GAME = [
 "China's DeepSeek AI app stuns Silicon Valley.",
 "Oasis reunite for their first tour in 16 years."
 ],
-"h": "Add 25 to me and divide by 5: you get 410.",
+"h": "Thieves steal crown jewels from the Louvre in broad daylight.",
+"r": "Add 25 to me and divide by 5: you get 410.",
 "e": "2025: the LA wildfires (Jan), DeepSeek (Jan), the Oasis reunion tour, Piastri's title fight, the Louvre jewel heist (Oct)."
 },
 {
@@ -632,7 +644,8 @@ const GAME = [
 "Apple unveils the iPad.",
 "Christopher Nolan's Inception premieres."
 ],
-"h": "Double my last two digits and add 7. You get 27.",
+"h": "33 trapped Chilean miners are rescued.",
+"r": "Double my last two digits and add 7. You get 27.",
 "e": "2010: the iPad (Jan), Eyjafjallajökull's ash cloud (Apr), Inception (Jul), Qantas QF32's engine blew apart mid-air (Nov). Also the Burj Khalifa opened."
 },
 {
@@ -666,7 +679,8 @@ const GAME = [
 "Intel launches its very first Pentium processor.",
 "Steven Spielberg's Jurassic Park brings dinosaurs back to life and becomes the biggest film ever made (so far)."
 ],
-"h": "I'm a prime number, and my digits add up to 22.",
+"h": "'And the winner is... Sydney!' Sydney wins the race to host the 2000 Olympics.",
+"r": "I'm a prime number, and my digits add up to 22.",
 "e": "1993: Pentium launched (Mar), the Waco siege ended (Apr), Warne's 'Ball of the Century' (Jun), and Jurassic Park ruled the box office (Jun). Also the Oslo Accords handshake and Sydney winning the 2000 Olympics."
 },
 {
@@ -700,7 +714,8 @@ const GAME = [
 "Sony's PlayStation 2 launches and doubles as a DVD player.",
 "Russell Crowe's Gladiator is a box-office smash."
 ],
-"h": "Add 25 to me and divide by 5: you get 405.",
+"h": "Concorde crashes on take-off near Paris.",
+"r": "Add 25 to me and divide by 5: you get 405.",
 "e": "2000: Gladiator (May), the Concorde crash (Jul), Cathy Freeman's gold in Sydney (Sep), PlayStation 2, and Bush v Gore (Nov)."
 },
 {
@@ -734,7 +749,8 @@ const GAME = [
 "Apple goes big with the iPhone 6 and 6 Plus, then 'Bendgate' follows.",
 "Everyone is tipping ice water over their heads for the ALS Ice Bucket Challenge."
 ],
-"h": "Flip my last two digits and you get 41; all four of my digits add up to 7.",
+"h": "Malaysia Airlines flight MH370 vanishes.",
+"r": "Flip my last two digits and you get 41; all four of my digits add up to 7.",
 "e": "2014: MH370 vanished (Mar), the World Cup in Brazil (Jun–Jul), the Ice Bucket Challenge (Aug), the iPhone 6 (Sep), the Lindt Café siege (Dec)."
 },
 {
@@ -768,7 +784,8 @@ const GAME = [
 "Zoom goes from 10 million to 300 million daily meeting users as offices, schools and family catch-ups move online.",
 "Bong Joon-ho's Parasite becomes the first film not in English to win the Best Picture Oscar."
 ],
-"h": "Add 25 to me and divide by 5: you get 409.",
+"h": "Toilet paper flies off supermarket shelves as panic buying sweeps the world.",
+"r": "Add 25 to me and divide by 5: you get 409.",
 "e": "2020: the Black Summer bushfires (Jan), Parasite's Best Picture Oscar (Feb), COVID lockdowns (Mar) and the Zoom boom, SpaceX's Demo-2 (May)."
 },
 {
@@ -802,7 +819,8 @@ const GAME = [
 "ChatGPT sets off a worldwide AI boom.",
 "Barbie and Oppenheimer open on the same day: 'Barbenheimer'."
 ],
-"h": "Flip my last two digits and you get 32; all four of my digits add up to 7.",
+"h": "The Titan submersible is lost on a dive to the Titanic.",
+"r": "Flip my last two digits and you get 32; all four of my digits add up to 7.",
 "e": "2023: ChatGPT's AI boom, the coronation (May), the Titan sub (Jun), Barbenheimer (Jul), the Matildas' World Cup run (Aug)."
 },
 {
@@ -836,7 +854,8 @@ const GAME = [
 "Microsoft launches the Xbox One.",
 "Miley Cyrus swings in on a 'Wrecking Ball'."
 ],
-"h": "My four digits add up to 6, and I end in 3.",
+"h": "Prince George is born.",
+"r": "My four digits add up to 6, and I end in 3.",
 "e": "2013: Chris Hadfield's return from space (May), Vivid Sydney and the Opera House's 40th birthday, Miley's 'Wrecking Ball' (Aug), the Xbox One (Nov). Also Typhoon Haiyan."
 },
 {
@@ -870,7 +889,8 @@ const GAME = [
 "Governments and companies race to fix the 'Y2K bug' before midnight on New Year's Eve.",
 "'...Baby One More Time' makes Britney Spears a superstar."
 ],
-"h": "I am 44 squared plus 63. (Hint: 44 × 44 = 1,936)",
+"h": "The euro is launched as the new currency of 11 European countries.",
+"r": "I am 44 squared plus 63. (Hint: 44 × 44 = 1,936)",
 "e": "1999: the euro launched (Jan), Europe's total eclipse (Aug), Britney's breakthrough, Australia won the Cricket World Cup (Jun), Y2K preparations. Putin became acting president on 31 December."
 },
 {
@@ -904,7 +924,8 @@ const GAME = [
 "The Apple Watch goes on sale.",
 "Star Wars: The Force Awakens premieres in Hollywood."
 ],
-"h": "Multiply my last two digits by 3, then subtract 4. You get 41.",
+"h": "'The dress': is it blue and black, or white and gold?",
+"r": "Multiply my last two digits by 3, then subtract 4. You get 41.",
 "e": "2015: 'the dress' (Feb), Australia's Cricket World Cup (Mar), the Apple Watch (Apr), New Horizons at Pluto (Jul), The Force Awakens (Dec), the Paris climate agreement (Dec)."
 },
 {
@@ -934,12 +955,13 @@ const GAME = [
 ],
 "c": [
 "Hurricane Sandy batters the US East Coast.",
-"Gotye's 'Somebody That I Used to Know' hits No. 1 in America.",
+"Sally Pearson wins the 100m hurdles gold for Australia at the London Olympics.",
 "Facebook lists on the Nasdaq stock exchange, valued at over $100 billion, the biggest tech share sale ever.",
 "'Gangnam Style' becomes the first YouTube video to reach a billion views."
 ],
-"h": "I am 44 squared plus 76. (Hint: 44 × 44 = 1,936)",
-"e": "2012: Gotye's US No. 1 (Apr), Facebook's Nasdaq listing (May), the London Olympics (Jul–Aug), Hurricane Sandy (Oct), Gangnam Style's billion views (Dec)."
+"h": "Felix Baumgartner skydives from the edge of space and breaks the sound barrier.",
+"r": "I am 44 squared plus 76. (Hint: 44 × 44 = 1,936)",
+"e": "2012: Facebook's Nasdaq listing (May), the London Olympics and Sally Pearson's hurdles gold (Aug), Hurricane Sandy (Oct), Gangnam Style's billion views (Dec)."
 },
 {
 "y": 2008,
@@ -972,7 +994,8 @@ const GAME = [
 "The very first Android phone goes on sale.",
 "Cricket's Indian Premier League plays its first season, and Shane Warne's Rajasthan Royals win it."
 ],
-"h": "Half of me is 1,004.",
+"h": "The Large Hadron Collider, the world's biggest machine, is switched on near Geneva.",
+"r": "Half of me is 1,004.",
 "e": "2008: the first IPL (Apr–Jun), Stephanie Rice's three golds at the Beijing Olympics (Aug), the first Android phone (Oct), Obama elected (Nov)."
 },
 {
@@ -1006,7 +1029,8 @@ const GAME = [
 "Falcon Heavy blasts off carrying a Tesla Roadster, and its twin boosters land side by side.",
 "Avengers: Infinity War ends with half the universe snapped away."
 ],
-"h": "Half of me is 1,009.",
+"h": "England reach a World Cup semi-final; France win it.",
+"r": "Half of me is 1,009.",
 "e": "2018: Falcon Heavy (Feb), Infinity War (Apr), Harry & Meghan's wedding (May), the Thai cave rescue (Jul)."
 },
 {
@@ -1040,7 +1064,8 @@ const GAME = [
 "The first Bitcoin is mined by the mysterious 'Satoshi Nakamoto'.",
 "Unknown Scottish singer Susan Boyle stuns the judges on Britain's Got Talent and becomes a YouTube sensation."
 ],
-"h": "I am 41 × 49.",
+"h": "A plane lands safely on the Hudson River.",
+"r": "I am 41 × 49.",
 "e": "2009: the first Bitcoin mined (Jan), the 'We Are One' concert and Obama's inauguration (Jan), Black Saturday (Feb), Susan Boyle's audition (Apr)."
 },
 {
@@ -1074,7 +1099,8 @@ const GAME = [
 "Nintendo shows off the Wii, a console you control by waving a remote.",
 "Zinedine Zidane is sent off for a headbutt as Italy win the World Cup final in Berlin."
 ],
-"h": "My four digits add up to 8, and I end in 6.",
+"h": "Pluto loses its status as a planet.",
+"r": "My four digits add up to 8, and I end in 6.",
 "e": "2006: the Melbourne Commonwealth Games (Mar), the Wii unveiled at E3 (May), Zidane's headbutt as Italy won the World Cup (Jul), Pluto demoted (Aug), Discovery's night launch with Sunita Williams (Dec)."
 },
 {
@@ -1108,7 +1134,8 @@ const GAME = [
 "NASA's Artemis I sends an uncrewed Orion around the Moon.",
 "Harry Styles' 'As It Was' is the biggest song of the year."
 ],
-"h": "Multiply my last two digits by 3, then subtract 4. You get 62.",
+"h": "Will Smith slaps Chris Rock at the Oscars.",
+"r": "Multiply my last two digits by 3, then subtract 4. You get 62.",
 "e": "2022: the Oscars slap (Mar), the eastern Australia floods, 'As It Was', Musk bought Twitter (Oct), Artemis I (Nov)."
 },
 {
@@ -1142,7 +1169,8 @@ const GAME = [
 "This NeXT computer at CERN runs the world's first website, which opens to the public.",
 "'Hasta la vista, baby': Arnold Schwarzenegger's Terminator 2 is the year's biggest film."
 ],
-"h": "In Roman numerals I'm written MCMXCI.",
+"h": "The Soviet Union doesn't make it to the end of this year.",
+"r": "In Roman numerals I'm written MCMXCI.",
 "e": "1991: the Desert Storm ground war (Feb), the Web went public (Aug), the Wallabies won the Rugby World Cup (Nov), Terminator 2 (Jul). Pinatubo erupted and the USSR dissolved (Dec)."
 },
 {
@@ -1176,7 +1204,8 @@ const GAME = [
 "Twin rovers Spirit and Opportunity land on Mars and send back these pictures.",
 "Brian Lara scores 400 not out against England in Antigua, still the highest Test innings ever."
 ],
-"h": "Flip my last two digits and you get 40; all four of my digits add up to 6.",
+"h": "Mark Zuckerberg launches Facebook from his Harvard dorm room.",
+"r": "Flip my last two digits and you get 40; all four of my digits add up to 6.",
 "e": "2004: Spirit & Opportunity on Mars (Jan), Lara's 400 (Apr), Thorpe's Athens golds (Aug), the Boxing Day tsunami (Dec). Facebook also launched."
 },
 {
@@ -1210,7 +1239,8 @@ const GAME = [
 "The iPhone 4 arrives with FaceTime, and 'Antennagate'.",
 "Sachin Tendulkar scores the first-ever double century in a one-day international."
 ],
-"h": "Add 25 to me and divide by 5: you get 407.",
+"h": "Spain win the World Cup for the first time.",
+"r": "Add 25 to me and divide by 5: you get 407.",
 "e": "2010: Sachin's ODI 200 (Feb), Deepwater Horizon (Apr), Jessica Watson home (May), the iPhone 4 (Jun), vuvuzelas at the South Africa World Cup (Jun–Jul)."
 },
 {
@@ -1244,7 +1274,8 @@ const GAME = [
 "Scientists reveal the first-ever picture of a black hole.",
 "Avengers: Endgame becomes the highest-grossing film of all time."
 ],
-"h": "I am 44 squared plus 83. (Hint: 44 × 44 = 1,936)",
+"h": "England beat New Zealand in a Super Over to win their first Cricket World Cup.",
+"r": "I am 44 squared plus 83. (Hint: 44 × 44 = 1,936)",
 "e": "2019: the Notre-Dame fire (Apr), Greta Thunberg's school strikes, the first black hole image (Apr), Endgame (Apr), Barty's French Open (Jun)."
 },
 {
@@ -1278,7 +1309,8 @@ const GAME = [
 "Artemis II flies four astronauts around the Moon, the first crewed lunar trip in over 50 years.",
 "Bad Bunny headlines the Super Bowl halftime show."
 ],
-"h": "My four digits add up to 10, and I end in 6.",
+"h": "Milan and Cortina host the Winter Olympics.",
+"r": "My four digits add up to 10, and I end in 6.",
 "e": "2026: Bad Bunny's halftime show (Feb), Artemis II (Apr), the 48-team World Cup with the Socceroos (Jun–Jul), America's 250th (Jul)."
 },
 {
@@ -1312,7 +1344,8 @@ const GAME = [
 "Sony launches the PlayStation 4.",
 "Beyoncé tours as 'Mrs Carter' and drops a surprise album overnight."
 ],
-"h": "I am 33 × 61.",
+"h": "Andy Murray ends Britain's 77-year wait for a men's Wimbledon champion.",
+"r": "I am 33 × 61.",
 "e": "2013: the Chelyabinsk meteor (Feb), The Great Gatsby (May), the PS4 (Nov), Beyoncé's surprise album (Dec)."
 },
 {
@@ -1346,7 +1379,8 @@ const GAME = [
 "The Ingenuity helicopter makes the first powered flight on another planet. Listen to it hum on Mars!",
 "Olivia Rodrigo's 'Drivers License' breaks streaming records."
 ],
-"h": "Double my last two digits and add 7. You get 49.",
+"h": "Facebook renames itself Meta.",
+"r": "Double my last two digits and add 7. You get 49.",
 "e": "2021: the Capitol riot (Jan), Drivers License (Jan), Ingenuity's first flight (Apr), Emma McKeon's seven Tokyo medals (Jul–Aug), Facebook became Meta (Oct)."
 },
 {
@@ -1380,7 +1414,8 @@ const GAME = [
 "Microsoft launches a new Windows with a brand-new 'Start' button.",
 "Friends is TV's hottest show, and 'The Rachel' haircut is everywhere."
 ],
-"h": "Multiply my last two digits by 3, then subtract 4. You get 281.",
+"h": "Toy Story becomes the first fully computer-animated feature film.",
+"r": "Multiply my last two digits by 3, then subtract 4. You get 281.",
 "e": "1995: the Oklahoma City bombing (Apr), Silverchair's 'Frogstomp' (Mar), Windows 95 (Aug), Friends mania. Also eBay was founded."
 },
 {
@@ -1414,7 +1449,8 @@ const GAME = [
 "Everyone is out hunting Pokémon on their phones in Pokémon Go.",
 "5000–1 outsiders Leicester City, managed by Claudio Ranieri, win the Premier League."
 ],
-"h": "Half of me is 1,008.",
+"h": "Rio de Janeiro hosts the first Olympics in South America.",
+"r": "Half of me is 1,008.",
 "e": "2016: reef bleaching (Mar), Leicester City champions (May), the Brexit vote (Jun), the Pokémon Go craze (Jul). Also the Rio Olympics."
 },
 {
@@ -1448,7 +1484,8 @@ const GAME = [
 "iRobot's Roomba robot vacuum cleaner goes on sale.",
 "Tobey Maguire's Spider-Man becomes the first film to take $100 million in its opening weekend."
 ],
-"h": "In Roman numerals I'm written MMII.",
+"h": "Brazil win the World Cup in Japan and South Korea.",
+"r": "In Roman numerals I'm written MMII.",
 "e": "2002: euro notes & coins arrived (Jan), the Golden Jubilee (Jun), Spider-Man (May), the Roomba (Sep), the Bali bombings (Oct)."
 },
 {
@@ -1482,7 +1519,8 @@ const GAME = [
 "AI chip maker Nvidia, led by Jensen Huang, becomes the world's most valuable company.",
 "India win cricket's T20 World Cup, and fans pour into the streets to celebrate."
 ],
-"h": "I am 44 × 46.",
+"h": "A faulty CrowdStrike update crashes millions of Windows PCs worldwide, grounding flights and taking banks offline.",
+"r": "I am 44 × 46.",
 "e": "2024: Nvidia became the world's most valuable company (Jun), India won the T20 World Cup (Jun), the Paris Olympics (Jul–Aug) and Australia's 18 golds."
 },
 {
@@ -1516,7 +1554,8 @@ const GAME = [
 "NASA launches Mars Pathfinder, which will put the first rover on Mars.",
 "Arjuna Ranatunga's Sri Lanka beat Australia in Lahore to win the Cricket World Cup."
 ],
-"h": "My four digits add up to 25, and I end in 6.",
+"h": "Atlanta hosts the Olympic Games.",
+"r": "My four digits add up to 25, and I end in 6.",
 "e": "1996: the Port Arthur massacre (Apr), Dolly the sheep born (Jul), Sri Lanka's Cricket World Cup (Mar), Mars Pathfinder launched (Dec)."
 },
 {
@@ -1550,7 +1589,8 @@ const GAME = [
 "Apple launches the iPod: '1,000 songs in your pocket'.",
 "Kylie Minogue's 'Can't Get You Out of My Head' tops the charts around the world."
 ],
-"h": "I am 29 × 69.",
+"h": "The first Harry Potter film hits cinemas.",
+"r": "I am 29 × 69.",
 "e": "2001: Moulin Rouge! (May), Can't Get You Out of My Head (Sep), 9/11 (Sep), the first iPod (Oct), Harry Potter and the Philosopher's Stone (Nov)."
 },
 {
@@ -1584,7 +1624,8 @@ const GAME = [
 "Apple's iPhone 4S arrives with Siri, a voice assistant you can simply talk to.",
 "MS Dhoni hits a six to win the Cricket World Cup for India in Mumbai, and the whole country parties all night."
 ],
-"h": "In Roman numerals I'm written MMXI.",
+"h": "Prince William marries Kate Middleton.",
+"r": "In Roman numerals I'm written MMXI.",
 "e": "2011: the Brisbane floods (Jan), the Tōhoku earthquake & Fukushima (Mar), India's Cricket World Cup (Apr), Siri arrived on the iPhone 4S (Oct). Also the Arab Spring."
 }
 ];
@@ -1639,9 +1680,9 @@ function buildSlides(){
         <li><b>👆 Add players first:</b> use <b>＋ Add Player</b> on the score card above and type each name. Any number of players fits.</li>
         <li><b>🗞 Four desks per round:</b> 🌍 World, 🇦🇺 Australia, 💻 Tech and 🎬 Entertainment news.</li>
         <li><b>📷 Exhibits:</b> each round has four numbered exhibits, including a 🔊 video clip with sound. Click any exhibit to enlarge or play it (turn your speakers up!).</li>
-        <li><b>📰 Clues:</b> all four clues are on show from the start. Clue 1 goes with Exhibit 1, clue 2 with Exhibit 2, and so on.</li>
+        <li><b>📰 Clues:</b> all five clues are on show from the start. Clue 1 goes with Exhibit 1, clue 2 with Exhibit 2, and so on. <b>Clue 5</b> has no exhibit: it's a 🧮 maths riddle that works out to the year.</li>
         <li><b>⏱ ${TIMER_SECONDS} seconds</b> per round. The timer starts when the round appears.</li>
-        <li><b>💡 Hint</b> is a maths riddle that works out to the year, for when you're stuck. <b>🗓 Reveal Year</b> stamps the answer, and tells the story behind it.</li>
+        <li><b>💡 Hint</b> reveals the year's biggest headline, a story that isn't in any of the clues. <b>🗓 Reveal Year</b> stamps the answer, and tells the story behind it.</li>
         <li><b>Scoring:</b> the host gives points with the small + and − next to each name. Suggestion: 3 pts for the exact year (2 if you used the hint), 1 pt for ±1 year.</li>
       </ul>
       <button class="act begin" id="beginBtn">▶ Start the Time Machine</button>
@@ -1663,13 +1704,13 @@ function buildSlides(){
         <h2 class="qtitle">What <em>year</em> was this?</h2>
         <p class="qsub">Each numbered clue matches the exhibit with the same number. Everything happened in the same year.</p>
         <div class="wall" style="--n:${n}">${q.m.map(mediaHTML).join('')}</div>
-        <div class="clips">${q.c.map((c,k)=>`<div class="clip" data-clip="${k}"><span class="n">${k+1}</span><span>${catTag((q.m[k]||{}).cat)}${esc(c)}</span></div>`).join('')}</div>
+        <div class="clips">${q.c.map((c,k)=>`<div class="clip" data-clip="${k}"><span class="n">${k+1}</span><span>${catTag((q.m[k]||{}).cat)}${esc(c)}</span></div>`).join('')}<div class="clip riddle" data-clip="${q.c.length}"><span class="n">${q.c.length+1}</span><span><span class="cat cat-riddle">🧮 Maths riddle</span>${esc(q.r)}</span></div></div>
         <div class="actions">
           <button class="act hint" data-a="hint">💡 Hint</button>
           <button class="act answer" data-a="answer">🗓 Reveal Year</button>
           <span class="feedback" data-fb></span>
         </div>
-        <div class="hintbox" data-hint>💡 <b>Maths riddle:</b> ${esc(q.h)}</div>
+        <div class="hintbox" data-hint>💡 <b>Headline of the year:</b> ${esc(q.h)}</div>
         <div class="answerbox" data-ans><div class="stampyear">${q.y}</div><p>${esc(q.e)}</p></div>
       </div>`;
     stage.appendChild(s);
