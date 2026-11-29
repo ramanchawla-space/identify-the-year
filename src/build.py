@@ -3,8 +3,8 @@ SP = os.path.dirname(os.path.abspath(__file__)) + '/'
 DST = os.path.join(SP, '..', 'index.html')
 G = json.load(open(SP + 'final.json'))
 sys.path.insert(0, SP)
-from matchsticks import assign
-RIDDLES = assign([q['y'] for q in G])   # clue 5: a matchstick puzzle whose corrected answer is the year
+from agepuzzles import assign
+RIDDLES = assign([q['y'] for q in G])   # clue 5: an age riddle whose answer is the year
 
 out = []
 for i, q in enumerate(G, 1):
@@ -18,7 +18,7 @@ for i, q in enumerate(G, 1):
         media.append(d)
     # every exhibit must have its matching clue (sound clips are optional)
     assert len(media) == len(q['c']), f"round {i} ({q['y']}): {len(media)} exhibits vs {len(q['c'])} clues"
-    out.append({'y': q['y'], 'm': media, 'c': q['c'], 'h': q['h'], 'r': RIDDLES[i-1], 'e': q['e']})
+    out.append({'y': q['y'], 'm': media, 'c': q['c'], 'h': q['h'], 'r': RIDDLES[i-1][0], 'rw': RIDDLES[i-1][1], 'e': q['e']})
 
 # Base order (the page reshuffles on every visit) where neighbouring rounds are at least 3 years apart.
 rng = random.Random(2026)

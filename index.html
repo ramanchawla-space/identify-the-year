@@ -119,7 +119,7 @@
   .cat{display:inline-block;font-family:Inter,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-right:8px;vertical-align:2px;color:#fff}
   .cat-world{background:var(--teal)}.cat-aus{background:#1a7a3a}.cat-tech{background:#3b4a8c}.cat-ent{background:#9a3a7a}.cat-sport{background:#b5541c}.cat-science{background:#2f7d74}.cat-space{background:#24345e}.cat-royal{background:#6b3fa0}.cat-disaster{background:#8a2f2f}.cat-money{background:#3d6b2a}.cat-riddle{background:#b07d12}
   .clip.riddle{grid-column:1/-1;background:#fff4d6;border-left-color:var(--gold);align-items:center}
-  .clip.riddle .sticks{height:40px;width:auto;margin-left:auto;flex:none}
+  .riddlehow{font-size:.9em;opacity:.85;margin-top:4px}
   .clip.fresh{animation:stamp .4s ease}
   .clip .match{display:none;margin-left:8px;font-family:Inter,sans-serif;font-size:.78rem;font-weight:800;color:var(--red);white-space:nowrap}
   .clip .match .cat{margin:0 0 0 4px}
@@ -244,7 +244,7 @@
 /* =========================================================================
    QUESTIONS — every year is between 1990 and 2026.
    y: answer year · m: media clues (img / gif / video) · c: headline clues
-   h: hint (the year's biggest headline, not in any clue) · r: wrong matchstick sum (clue 5) · e: answer explanation
+   h: hint (the year's biggest headline, not in any clue) · r: age riddle (clue 5) · rw: its worked answer · e: answer explanation
    ========================================================================= */
 const GAME = [
 {
@@ -279,7 +279,8 @@ const GAME = [
 "The last Harry Potter film premieres in London's Trafalgar Square."
 ],
 "h": "India win the Cricket World Cup at home.",
-"r": "35x51+22=2071",
+"r": "In the mystery year, Dad is five times as old as his son Sam. 24 years later, Dad will be only twice as old. Sam was born in 2003. What year is it?",
+"rw": "Sam is 8 and Dad is 40; 24 years later they're 32 and 64. So 2003 + 8 = 2011.",
 "e": "2011: the royal wedding (Apr), Microsoft bought Skype (May), the last Shuttle (Jul), the last Harry Potter film (Jul)."
 },
 {
@@ -310,11 +311,12 @@ const GAME = [
 "Bitcoin's price rockets from about $1,000 to nearly $20,000 in a single year.",
 "Roger Federer beats Rafael Nadal in an epic Australian Open final in Melbourne.",
 "Nintendo launches the Switch, a console you can take with you.",
-"Luis Fonsi's 'Despacito' becomes the most-watched video ever on YouTube."
+"Gal Gadot's Wonder Woman becomes the summer's superhero smash."
 ],
 "h": "The WannaCry ransomware attack locks computers in 150 countries, including Britain's NHS hospitals.",
-"r": "42x50-63=2077",
-"e": "2017: Federer–Nadal (Jan), the Switch (Mar), Despacito, Bitcoin's boom to nearly $20,000 (Dec). WannaCry (May)."
+"r": "In the mystery year, Grandad Ken and his grandson Noah have ages that add up to 83. Ken is 23 years older and was born in 1964. What year is it?",
+"rw": "Ken is 53 and Noah is 30 (53 + 30 = 83). So 1964 + 53 = 2017.",
+"e": "2017: Federer–Nadal (Jan), the Switch (Mar), Wonder Woman (Jun), Bitcoin's boom to nearly $20,000 (Dec). WannaCry (May)."
 },
 {
 "y": 2003,
@@ -348,7 +350,8 @@ const GAME = [
 "Captain Ricky Ponting smashes 140 not out as Australia thrash India in the Cricket World Cup final in Johannesburg."
 ],
 "h": "Concorde makes its final commercial flight.",
-"r": "32x64-45=2093",
+"r": "Grandpa Joe was born in 1918. Mia was born the year Joe turned 68. In the mystery year, Joe is exactly five times as old as Mia. What year is it?",
+"rw": "Mia is 17 and Joe is 85 (68 + 17), so 1918 + 85 = 2003.",
 "e": "2003: Columbia lost (Feb), Ponting's World Cup (Mar), SARS (Mar–May), Saddam's statue toppled (Apr). Concorde's last flight (Oct)."
 },
 {
@@ -383,7 +386,8 @@ const GAME = [
 "Pavarotti's 'Nessun Dorma' becomes the anthem of the World Cup in Italy, won by West Germany."
 ],
 "h": "East and West Germany reunite after 45 years apart.",
-"r": "33x63-88=1930",
+"r": "Nonna Lucia was born in 1945. Marco was born the year Lucia turned 36. In the mystery year, Lucia is exactly five times as old as Marco. What year is it?",
+"rw": "Marco is 9 and Lucia is 45 (36 + 9), so 1945 + 45 = 1990.",
 "e": "1990: Mandela freed (Feb), Windows 3.0 (May), West Germany's World Cup in Italy (Jul), the Super Famicom (Nov). Germany also reunified (Oct)."
 },
 {
@@ -418,7 +422,8 @@ const GAME = [
 "Top Gun: Maverick flies past a billion dollars at the box office."
 ],
 "h": "The world's population passes 8 billion.",
-"r": "37x52+98=2023",
+"r": "In the mystery year, Mum and her daughter Zoe have ages that add up to 74. Mum is 56 years older and was born in 1957. What year is it?",
+"rw": "Mum is 65 and Zoe is 9 (65 + 9 = 74). So 1957 + 65 = 2022.",
 "e": "2022: Apple hit $3 trillion (Jan), Top Gun: Maverick (May), Webb's first images (Jul), Messi's World Cup (Dec). 8 billion people (Nov)."
 },
 {
@@ -452,7 +457,8 @@ const GAME = [
 "Titanic wins 11 Oscars and Celine Dion's 'My Heart Will Go On' is everywhere."
 ],
 "h": "Windows 98 crashes with a 'blue screen of death' live on stage while Bill Gates shows it off.",
-"r": "34x60-42=1986",
+"r": "Sofia was born in 1971, and her cousin Luca came along 6 years later. In the mystery year, their ages add up to exactly 48. What year is it?",
+"rw": "Sofia is 27 and Luca is 21 (27 + 21 = 48), so 1971 + 27 = 1998.",
 "e": "1998: Titanic's 11 Oscars (Mar), France's World Cup (Jul), the iMac (Aug), Google founded (Sep). Windows 98 crashed on stage (Apr)."
 },
 {
@@ -487,7 +493,8 @@ const GAME = [
 "Squid Game becomes Netflix's biggest show ever."
 ],
 "h": "The 'Tokyo 2020' Olympics are held, a year late.",
-"r": "33x50+41=2027",
+"r": "Grandpa Joe was born in 1990. 11 years before the mystery year, Joe's age was exactly half of what it will be 9 years after it. What year is it?",
+"rw": "Joe is 31: 11 years earlier 20, 9 years later 40. So 1990 + 31 = 2021.",
 "e": "2021: the Ever Given (Mar), COVID vaccines rolled out, Squid Game (Sep), Tesla hit $1 trillion (Oct). The Tokyo Olympics (Jul–Aug)."
 },
 {
@@ -521,7 +528,8 @@ const GAME = [
 "James Cameron's Titanic sails into cinemas and becomes the biggest film ever."
 ],
 "h": "Mike Tyson bites off part of Evander Holyfield's ear in a world title fight.",
-"r": "42x48+65=1991",
+"r": "Auntie Priya was born in 1928. Dev was born the year Priya turned 46. In the mystery year, Priya is exactly three times as old as Dev. What year is it?",
+"rw": "Dev is 23 and Priya is 69 (46 + 23), so 1928 + 69 = 1997.",
 "e": "1997: Deep Blue beat Kasparov (May), Hong Kong handed back (Jul), Pathfinder on Mars (Jul), Titanic (Dec). Tyson bit Holyfield (Jun)."
 },
 {
@@ -552,11 +560,12 @@ const GAME = [
 "Michael Jordan, Magic Johnson and the 'Dream Team' win basketball gold at the Barcelona Olympics.",
 "Australia and New Zealand host the Cricket World Cup; Imran Khan's Pakistan win the final at the MCG.",
 "Nokia's first mass-produced GSM mobile phone goes on sale, and the first-ever text message is sent.",
-"Euro Disney opens its gates outside Paris."
+"Whitney Houston and Kevin Costner star in The Bodyguard, and 'I Will Always Love You' tops the charts around the world."
 ],
 "h": "Fire tears through Windsor Castle in what the Queen calls her 'annus horribilis'.",
-"r": "96x54+48=1952",
-"e": "1992: the Cricket World Cup (Feb–Mar), Euro Disney opened (Apr), the Dream Team in Barcelona (Jul–Aug), the first text message (Dec). Windsor Castle burned (Nov)."
+"r": "Grandma Rosa was born in 1963. 11 years before the mystery year, Rosa's age was exactly half of what it will be 7 years after it. What year is it?",
+"rw": "Rosa is 29: 11 years earlier 18, 7 years later 36. So 1963 + 29 = 1992.",
+"e": "1992: the Cricket World Cup (Feb–Mar), The Bodyguard (Nov), the Dream Team in Barcelona (Jul–Aug), the first text message (Dec). Windsor Castle burned (Nov)."
 },
 {
 "y": 2005,
@@ -584,13 +593,14 @@ const GAME = [
 ],
 "c": [
 "Hurricane Katrina floods New Orleans and the Gulf Coast.",
-"Live 8 concerts in ten cities, including Hyde Park, London, call on world leaders to end poverty.",
+"Christian Bale's Batman Begins reboots Batman, with a tank-like new Batmobile, the Tumbler.",
 "Three former PayPal workers launch YouTube; its first video is 'Me at the zoo'.",
 "Star Wars: Revenge of the Sith completes the prequel trilogy."
 ],
 "h": "Prince Charles marries Camilla Parker Bowles.",
-"r": "43x45+10=2009",
-"e": "2005: YouTube's first video (Apr), Revenge of the Sith (May), Live 8 (Jul), Hurricane Katrina (Aug). Charles married Camilla (Apr)."
+"r": "Auntie Priya was born in 1948. 19 years before the mystery year, Priya's age was exactly half of what it will be 19 years after it. What year is it?",
+"rw": "Priya is 57: 19 years earlier 38, 19 years later 76. So 1948 + 57 = 2005.",
+"e": "2005: YouTube's first video (Apr), Revenge of the Sith (May), Batman Begins (Jun), Hurricane Katrina (Aug). Charles married Camilla (Apr)."
 },
 {
 "y": 2025,
@@ -621,11 +631,12 @@ const GAME = [
 "Firefighting 'Super Scooper' planes battle the Palisades fire in Los Angeles.",
 "Thieves steal crown jewels from the Louvre in Paris in broad daylight, in just seven minutes.",
 "China's DeepSeek AI app stuns Silicon Valley.",
-"Oasis reunite for their first tour in 16 years."
+"James Gunn's Superman, starring David Corenswet, flies into cinemas."
 ],
 "h": "Microsoft shuts down Skype after 22 years.",
-"r": "44x48-67=2026",
-"e": "2025: the Palisades fire (Jan), DeepSeek (Jan), Oasis reunited (Jul), the Louvre heist (Oct). Skype shut down (May)."
+"r": "Auntie Priya was born in 1982. 15 years before the mystery year, Priya's age was exactly half of what it will be 13 years after it. What year is it?",
+"rw": "Priya is 43: 15 years earlier 28, 13 years later 56. So 1982 + 43 = 2025.",
+"e": "2025: the Palisades fire (Jan), DeepSeek (Jan), Superman (Jul), the Louvre heist (Oct). Skype shut down (May)."
 },
 {
 "y": 2010,
@@ -659,7 +670,8 @@ const GAME = [
 "Christopher Nolan's Inception premieres."
 ],
 "h": "33 trapped Chilean miners are rescued.",
-"r": "31x64+26=2019",
+"r": "Dad was born in 1950. Sam was born the year Dad turned 40. In the mystery year, Dad is exactly three times as old as Sam. What year is it?",
+"rw": "Sam is 20 and Dad is 60 (40 + 20), so 1950 + 60 = 2010.",
 "e": "2010: the Haiti earthquake (Jan), the iPad (Jan), the ash cloud (Apr), Inception (Jul). The Chilean miners were rescued (Oct)."
 },
 {
@@ -693,7 +705,8 @@ const GAME = [
 "Steven Spielberg's Jurassic Park brings dinosaurs back to life and becomes the biggest film ever made (so far)."
 ],
 "h": "CERN makes the World Wide Web free for everyone to use.",
-"r": "39x53-14=1999",
+"r": "In the mystery year, Mum is five times as old as her daughter Zoe. 5 years later, Mum will be only three times as old. Zoe was born in 1988. What year is it?",
+"rw": "Zoe is 5 and Mum is 25; 5 years later they're 10 and 30. So 1988 + 5 = 1993.",
 "e": "1993: the Pentium (Mar), Warne's 'Ball of the Century' (Jun), Jurassic Park (Jun), Sydney won the 2000 Olympics (Sep). CERN made the Web free (Apr)."
 },
 {
@@ -727,7 +740,8 @@ const GAME = [
 "Russell Crowe's Gladiator is a box-office smash."
 ],
 "h": "The dot-com bubble bursts: the Nasdaq loses more than three-quarters of its value over the next two years.",
-"r": "36x57-52=2009",
+"r": "In the mystery year, Auntie Priya is four times as old as her nephew Dev. 9 years later, Priya will be only three times as old. Dev was born in 1982. What year is it?",
+"rw": "Dev is 18 and Priya is 72; 9 years later they're 27 and 81. So 1982 + 18 = 2000.",
 "e": "2000: the dot-com crash began (Mar), Gladiator (May), Concorde crashed (Jul), Freeman's gold (Sep), the PS2 (Mar/Oct)."
 },
 {
@@ -749,21 +763,21 @@ const GAME = [
 "cat": "tech"
 },
 {
-"t": "video",
-"src": "media/r26-4.mp4",
-"cat": "ent",
-"poster": "media/r26-4-poster.jpg"
+"t": "img",
+"src": "media/r26-4.jpg",
+"cat": "ent"
 }
 ],
 "c": [
 "Germany beat Argentina in Rio to win the World Cup.",
 "The deadliest Ebola outbreak in history spreads across West Africa.",
 "Apple goes big with the iPhone 6 and 6 Plus, then 'Bendgate' follows.",
-"Everyone is tipping ice water over their heads for the ALS Ice Bucket Challenge."
+"Matthew McConaughey, Anne Hathaway and Jessica Chastain fly through a wormhole in Christopher Nolan's Interstellar."
 ],
 "h": "Malaysia Airlines flight MH370 vanishes.",
-"r": "33x51+25=2074",
-"e": "2014: MH370 (Mar), Ebola in West Africa, Germany's World Cup (Jul), the Ice Bucket Challenge (Aug), the iPhone 6 (Sep)."
+"r": "Sofia was born in 1995, and her cousin Luca came along 8 years later. In the mystery year, their ages add up to exactly 30. What year is it?",
+"rw": "Sofia is 19 and Luca is 11 (19 + 11 = 30), so 1995 + 19 = 2014.",
+"e": "2014: MH370 (Mar), Ebola in West Africa, Germany's World Cup (Jul), the iPhone 6 (Sep), Interstellar (Nov)."
 },
 {
 "y": 2020,
@@ -797,7 +811,8 @@ const GAME = [
 "Bong Joon-ho's Parasite becomes the first film not in English to win the Best Picture Oscar."
 ],
 "h": "Toilet paper flies off supermarket shelves as panic buying sweeps the world.",
-"r": "39x52+44=2028",
+"r": "Anna was born in 1976, and her sister Ruby came along 4 years later. In the mystery year, their ages add up to exactly 84. What year is it?",
+"rw": "Anna is 44 and Ruby is 40 (44 + 40 = 84), so 1976 + 44 = 2020.",
 "e": "2020: the Black Summer bushfires (Jan), Parasite's Best Picture Oscar (Feb), COVID lockdowns (Mar) and the Zoom boom, SpaceX's Demo-2 (May)."
 },
 {
@@ -832,7 +847,8 @@ const GAME = [
 "Barbie and Oppenheimer open on the same day: 'Barbenheimer'."
 ],
 "h": "The Titan submersible is lost on a dive to the Titanic.",
-"r": "42x46+91=2025",
+"r": "Aunt Mei was born in 1969. Lily was born the year Mei turned 36. In the mystery year, Mei is exactly three times as old as Lily. What year is it?",
+"rw": "Lily is 18 and Mei is 54 (36 + 18), so 1969 + 54 = 2023.",
 "e": "2023: ChatGPT's AI boom, the coronation (May), the Titan sub (Jun), Barbenheimer (Jul), the Women's World Cup (Jul–Aug)."
 },
 {
@@ -867,7 +883,8 @@ const GAME = [
 "Sachin Tendulkar, cricket's greatest run-scorer, retires after his 200th Test match."
 ],
 "h": "Microsoft agrees to buy Nokia's mobile phone business.",
-"r": "38x54-35=2073",
+"r": "Grandad Ken was born in 1973. Noah was born the year Ken turned 20. In the mystery year, Ken is exactly twice as old as Noah. What year is it?",
+"rw": "Noah is 20 and Ken is 40 (20 + 20), so 1973 + 40 = 2013.",
 "e": "2013: Hadfield home (May), Prince George born (Jul), the Xbox One (Nov), Sachin retired (Nov). Microsoft bought Nokia's phones (Sep)."
 },
 {
@@ -899,11 +916,12 @@ const GAME = [
 "The last total solar eclipse of the millennium sweeps across Europe, from Cornwall to Hungary. Listen to the crowd as day turns to night.",
 "Steve Waugh's Australians win the Cricket World Cup at Lord's.",
 "Governments and companies race to fix the 'Y2K bug' before midnight on New Year's Eve.",
-"'...Baby One More Time' makes Britney Spears a superstar."
+"Keanu Reeves dodges bullets in slow motion in The Matrix."
 ],
 "h": "The euro is launched as the new currency of 11 European countries.",
-"r": "43x45+21=1989",
-"e": "1999: the euro launched (Jan), Europe's total eclipse (Aug), Britney's breakthrough, Australia won the Cricket World Cup (Jun), Y2K preparations. Putin became acting president on 31 December."
+"r": "Grandma Rosa was born in 1962. 15 years before the mystery year, Rosa's age was exactly half of what it will be 7 years after it. What year is it?",
+"rw": "Rosa is 37: 15 years earlier 22, 7 years later 44. So 1962 + 37 = 1999.",
+"e": "1999: the euro launched (Jan), The Matrix (Mar), Europe's total eclipse (Aug), Australia won the Cricket World Cup (Jun), Y2K preparations. Putin became acting president on 31 December."
 },
 {
 "y": 2015,
@@ -937,7 +955,8 @@ const GAME = [
 "Star Wars: The Force Awakens premieres in Hollywood."
 ],
 "h": "'The dress': is it blue and black, or white and gold?",
-"r": "42x46+93=2075",
+"r": "Aunt Mei was born in 1966. 15 years before the mystery year, Mei's age was exactly half of what it will be 19 years after it. What year is it?",
+"rw": "Mei is 49: 15 years earlier 34, 19 years later 68. So 1966 + 49 = 2015.",
 "e": "2015: 'the dress' (Feb), Australia's Cricket World Cup (Mar), the Apple Watch (Apr), New Horizons at Pluto (Jul), The Force Awakens (Dec), the Paris climate agreement (Dec)."
 },
 {
@@ -969,11 +988,12 @@ const GAME = [
 "Hurricane Sandy batters the US East Coast.",
 "NASA's car-sized Curiosity rover lands on Mars by 'sky crane'.",
 "Facebook lists on the Nasdaq stock exchange, valued at over $100 billion, the biggest tech share sale ever.",
-"'Gangnam Style' becomes the first YouTube video to reach a billion views."
+"Daniel Craig's Skyfall becomes the first James Bond film to take $1 billion, and Adele sings the theme."
 ],
 "h": "Felix Baumgartner skydives from the edge of space and breaks the sound barrier.",
-"r": "32x60+52=2072",
-"e": "2012: Facebook's listing (May), Curiosity on Mars (Aug), Hurricane Sandy (Oct), Gangnam Style (Dec). Baumgartner's jump (Oct)."
+"r": "In the mystery year, Grandpa Joe and his granddaughter Mia have ages that add up to 103. Joe is 57 years older and was born in 1932. What year is it?",
+"rw": "Joe is 80 and Mia is 23 (80 + 23 = 103). So 1932 + 80 = 2012.",
+"e": "2012: Facebook's listing (May), Curiosity on Mars (Aug), Skyfall (Oct), Hurricane Sandy (Oct). Baumgartner's jump (Oct)."
 },
 {
 "y": 2008,
@@ -1007,7 +1027,8 @@ const GAME = [
 "Cricket's Indian Premier League plays its first season, and Shane Warne's Rajasthan Royals win it."
 ],
 "h": "The Large Hadron Collider, the world's biggest machine, is switched on near Geneva.",
-"r": "38x57+70=2006",
+"r": "In the mystery year, Grandma Rosa and her grandson Leo have ages that add up to 74. Rosa is 56 years older and was born in 1943. What year is it?",
+"rw": "Rosa is 65 and Leo is 9 (65 + 9 = 74). So 1943 + 65 = 2008.",
 "e": "2008: the IPL began (Apr), the Beijing Olympics (Aug), the first Android phone (Oct), Obama elected (Nov). The LHC switched on (Sep)."
 },
 {
@@ -1042,7 +1063,8 @@ const GAME = [
 "Avengers: Infinity War ends with half the universe snapped away."
 ],
 "h": "England reach a World Cup semi-final; France win it.",
-"r": "33x83-61=2016",
+"r": "Aunt Mei was born in 2008. In the mystery year, Mei's age is equal to the sum of the four digits of Mei's birth year. What year is it?",
+"rw": "2 + 0 + 0 + 8 = 10. So 2008 + 10 = 2018.",
 "e": "2018: Falcon Heavy (Feb), Infinity War (Apr), Harry & Meghan's wedding (May), the Thai cave rescue (Jul)."
 },
 {
@@ -1076,7 +1098,8 @@ const GAME = [
 "Usain Bolt smashes his own 100m world record in Berlin, running 9.58 seconds, a record that still stands."
 ],
 "h": "A plane lands safely on the Hudson River.",
-"r": "34x68+37=2003",
+"r": "Grandpa Joe was born in 1990. In the mystery year, Joe's age is equal to the sum of the four digits of Joe's birth year. What year is it?",
+"rw": "1 + 9 + 9 + 0 = 19. So 1990 + 19 = 2009.",
 "e": "2009: the first Bitcoin (Jan), swine flu (Apr–Jun), Bolt's 9.58 (Aug), Avatar (Dec). A plane landed on the Hudson (Jan)."
 },
 {
@@ -1110,7 +1133,8 @@ const GAME = [
 "Zinedine Zidane is sent off for a headbutt as Italy win the World Cup final in Berlin."
 ],
 "h": "Google buys YouTube for $1.65 billion.",
-"r": "40x51+34=2005",
+"r": "In the mystery year, Mum is five times as old as her daughter Zoe. 15 years later, Mum will be only three times as old. Zoe was born in 1991. What year is it?",
+"rw": "Zoe is 15 and Mum is 75; 15 years later they're 30 and 90. So 1991 + 15 = 2006.",
 "e": "2006: the first tweet (Mar), Zidane's headbutt (Jul), Pluto demoted (Aug), the Wii (E3 May, launch Nov). Google bought YouTube (Oct)."
 },
 {
@@ -1145,7 +1169,8 @@ const GAME = [
 "Queen Elizabeth II celebrates 70 years on the throne with her Platinum Jubilee, waving from the palace balcony."
 ],
 "h": "Will Smith slaps Chris Rock at the Oscars.",
-"r": "39x50+72=2032",
+"r": "Grandpa Joe was born in 2004. In the mystery year, Joe's age is three times the sum of the four digits of Joe's birth year. What year is it?",
+"rw": "2 + 0 + 0 + 4 = 6, × 3 = 18. So 2004 + 18 = 2022.",
 "e": "2022: the Platinum Jubilee (Jun), the Pakistan floods (Aug), Musk bought Twitter (Oct), Artemis I (Nov). The Oscars slap (Mar)."
 },
 {
@@ -1180,7 +1205,8 @@ const GAME = [
 "'Hasta la vista, baby': Arnold Schwarzenegger's Terminator 2 is the year's biggest film."
 ],
 "h": "The Soviet Union doesn't make it to the end of this year.",
-"r": "31x83+38=1931",
+"r": "Omar was born in 1978, and his sister Sara came along 4 years later. In the mystery year, their ages add up to exactly 22. What year is it?",
+"rw": "Omar is 13 and Sara is 9 (13 + 9 = 22), so 1978 + 13 = 1991.",
 "e": "1991: Desert Storm (Jan–Feb), Pinatubo erupted (Jun), Terminator 2 (Jul), the Web went public (Aug). The USSR dissolved (Dec)."
 },
 {
@@ -1215,7 +1241,8 @@ const GAME = [
 "Brian Lara scores 400 not out against England in Antigua, still the highest Test innings ever."
 ],
 "h": "Mark Zuckerberg launches Facebook from his Harvard dorm room.",
-"r": "32x65-16=2084",
+"r": "Sofia was born in 1966, and her cousin Luca came along 2 years later. In the mystery year, their ages add up to exactly 74. What year is it?",
+"rw": "Sofia is 38 and Luca is 36 (38 + 36 = 74), so 1966 + 38 = 2004.",
 "e": "2004: Spirit & Opportunity on Mars (Jan), Lara's 400 (Apr), Thorpe's Athens golds (Aug), the Boxing Day tsunami (Dec). Facebook also launched."
 },
 {
@@ -1250,7 +1277,8 @@ const GAME = [
 "Sachin Tendulkar scores the first-ever double century in a one-day international."
 ],
 "h": "Spain win the World Cup for the first time.",
-"r": "35x50-90=2018",
+"r": "Anna was born in 1991, and her sister Ruby came along 8 years later. In the mystery year, their ages add up to exactly 30. What year is it?",
+"rw": "Anna is 19 and Ruby is 11 (19 + 11 = 30), so 1991 + 19 = 2010.",
 "e": "2010: the Burj Khalifa opened (Jan), Sachin's 200 (Feb), Deepwater Horizon (Apr), the iPhone 4 (Jun). Spain won the World Cup (Jul)."
 },
 {
@@ -1285,7 +1313,8 @@ const GAME = [
 "Avengers: Endgame becomes the highest-grossing film of all time."
 ],
 "h": "England beat New Zealand in a Super Over to win their first Cricket World Cup.",
-"r": "44x44+83=2075",
+"r": "Auntie Priya was born in 1979. Dev was born the year Priya turned 32. In the mystery year, Priya is exactly five times as old as Dev. What year is it?",
+"rw": "Dev is 8 and Priya is 40 (32 + 8), so 1979 + 40 = 2019.",
 "e": "2019: the black hole picture (Apr), Notre-Dame burned (Apr), Endgame (Apr), Google's quantum computer (Oct). England's Cricket World Cup (Jul)."
 },
 {
@@ -1317,11 +1346,12 @@ const GAME = [
 "Mexico City parties after a win at the first 48-team World Cup.",
 "Milan and Cortina d'Ampezzo host the Winter Olympics in Italy.",
 "Artemis II flies four astronauts around the Moon, the first crewed lunar trip in over 50 years.",
-"Bad Bunny headlines the Super Bowl halftime show."
+"Tom Holland's Spider-Man: Brand New Day becomes the year's biggest film."
 ],
 "h": "The United States celebrates its 250th birthday on the Fourth of July.",
-"r": "44x48-66=2028",
-"e": "2026: Bad Bunny's halftime show (Feb), the Milan–Cortina Winter Olympics (Feb), Artemis II (Apr), the 48-team World Cup (Jun–Jul)."
+"r": "In the mystery year, Nonna Lucia is five times as old as her grandson Marco. 18 years later, Lucia will be only twice as old. Marco was born in 2020. What year is it?",
+"rw": "Marco is 6 and Lucia is 30; 18 years later they're 24 and 48. So 2020 + 6 = 2026.",
+"e": "2026: the Milan–Cortina Winter Olympics (Feb), Artemis II (Apr), the 48-team World Cup (Jun–Jul), Spider-Man: Brand New Day (Jul)."
 },
 {
 "y": 2013,
@@ -1355,7 +1385,8 @@ const GAME = [
 "Andy Murray ends Britain's 77-year wait for a men's Wimbledon champion."
 ],
 "h": "'Selfie' is named word of the year.",
-"r": "38x52-37=2073",
+"r": "Uncle Raj was born in 1992. In the mystery year, Raj's age is equal to the sum of the four digits of Raj's birth year. What year is it?",
+"rw": "1 + 9 + 9 + 2 = 21. So 1992 + 21 = 2013.",
 "e": "2013: the Chelyabinsk meteor (Feb), Murray's Wimbledon (Jul), Typhoon Haiyan (Nov), the PS4 (Nov). 'Selfie' was word of the year."
 },
 {
@@ -1390,7 +1421,8 @@ const GAME = [
 "A year late, Italy beat England on penalties at Wembley to win football's European Championship."
 ],
 "h": "Facebook renames itself Meta.",
-"r": "34x51+83=2027",
+"r": "In the mystery year, Nonna Lucia is three times as old as her grandson Marco. 21 years later, Lucia will be only twice as old. Marco was born in 2000. What year is it?",
+"rw": "Marco is 21 and Lucia is 63; 21 years later they're 42 and 84. So 2000 + 21 = 2021.",
 "e": "2021: the Capitol riot (Jan), Ingenuity's flight (Apr), Italy's Euro win (Jul), Branson and Bezos in space (Jul). Facebook became Meta (Oct)."
 },
 {
@@ -1421,11 +1453,12 @@ const GAME = [
 "A huge earthquake devastates the Japanese city of Kobe.",
 "Sony's PlayStation goes on sale in America and Europe and changes video games for ever.",
 "Microsoft launches a new Windows with a brand-new 'Start' button.",
-"Friends is TV's hottest show, and 'The Rachel' haircut is everywhere."
+"Pierce Brosnan's first James Bond film, GoldenEye, opens with a record-breaking bungee jump off this Swiss dam."
 ],
 "h": "Toy Story becomes the first fully computer-animated feature film.",
-"r": "47x50-55=1935",
-"e": "1995: the Kobe earthquake (Jan), the PlayStation in the West (Sep), Windows 95 (Aug), Friends mania. Toy Story opened (Nov)."
+"r": "In the mystery year, Aunt Mei and her niece Lily have ages that add up to 95. Mei is 33 years older and was born in 1931. What year is it?",
+"rw": "Mei is 64 and Lily is 31 (64 + 31 = 95). So 1931 + 64 = 1995.",
+"e": "1995: the Kobe earthquake (Jan), the PlayStation in the West (Sep), Windows 95 (Aug), GoldenEye (Nov). Toy Story opened (Nov)."
 },
 {
 "y": 2016,
@@ -1459,7 +1492,8 @@ const GAME = [
 "5000–1 outsiders Leicester City, managed by Claudio Ranieri, win the Premier League."
 ],
 "h": "Samsung recalls its Galaxy Note 7 phones because their batteries catch fire.",
-"r": "39x57+27=2015",
+"r": "In the mystery year, Uncle Raj is five times as old as his nephew Arjun. 6 years later, Raj will be only three times as old. Arjun was born in 2010. What year is it?",
+"rw": "Arjun is 6 and Raj is 30; 6 years later they're 12 and 36. So 2010 + 6 = 2016.",
 "e": "2016: Leicester's title (May), Brexit (Jun), Pokémon Go (Jul), the Rio Olympics (Aug). The Galaxy Note 7 recall (Sep)."
 },
 {
@@ -1494,7 +1528,8 @@ const GAME = [
 "Tobey Maguire's Spider-Man becomes the first film to take $100 million in its opening weekend."
 ],
 "h": "Brazil win the World Cup in Japan and South Korea.",
-"r": "35x55+17=2082",
+"r": "Chef Pierre was born in 1982. In the mystery year, Pierre's age is equal to the sum of the four digits of Pierre's birth year. What year is it?",
+"rw": "1 + 9 + 8 + 2 = 20. So 1982 + 20 = 2002.",
 "e": "2002: euro notes & coins (Jan), Spider-Man (May), the Golden Jubilee (Jun), the Bali bombings (Oct). Brazil won the World Cup (Jun)."
 },
 {
@@ -1529,7 +1564,8 @@ const GAME = [
 "India win cricket's T20 World Cup, and fans pour into the streets to celebrate."
 ],
 "h": "A faulty CrowdStrike update crashes millions of Windows PCs worldwide, grounding flights and taking banks offline.",
-"r": "45x46-46=2034",
+"r": "Omar was born in 1977, and his sister Sara came along 9 years later. In the mystery year, their ages add up to exactly 85. What year is it?",
+"rw": "Omar is 47 and Sara is 38 (47 + 38 = 85), so 1977 + 47 = 2024.",
 "e": "2024: Nvidia the most valuable company (Jun), India's T20 World Cup (Jun), the Paris Olympics (Jul–Aug), Notre-Dame reopened (Dec). The CrowdStrike outage (Jul)."
 },
 {
@@ -1563,17 +1599,17 @@ const GAME = [
 "Arjuna Ranatunga's Sri Lanka beat Australia in Lahore to win the Cricket World Cup."
 ],
 "h": "Atlanta hosts the Olympic Games.",
-"r": "35x98-34=1995",
+"r": "Uncle Raj was born in 1928. Arjun was born the year Raj turned 51. In the mystery year, Raj is exactly four times as old as Arjun. What year is it?",
+"rw": "Arjun is 17 and Raj is 68 (51 + 17), so 1928 + 68 = 1996.",
 "e": "1996: Port Arthur (Apr) and the gun buyback, Sri Lanka's World Cup (Mar), Dolly born (Jul), the Tamagotchi (Nov)."
 },
 {
 "y": 2001,
 "m": [
 {
-"t": "video",
-"src": "media/r11-1.mp4",
-"cat": "world",
-"poster": "media/r11-1-poster.jpg"
+"t": "img",
+"src": "media/r11-1.jpg",
+"cat": "space"
 },
 {
 "t": "img",
@@ -1592,14 +1628,15 @@ const GAME = [
 }
 ],
 "c": [
-"A US president addresses the nation on the evening of the September 11 attacks.",
+"The world's first space tourist pays $20 million for a week aboard the International Space Station.",
 "Harry Potter and the Philosopher's Stone, the first Harry Potter film, hits cinemas.",
 "Apple launches the iPod: '1,000 songs in your pocket'.",
-"Kylie Minogue's 'Can't Get You Out of My Head' tops the charts around the world."
+"The Fast and the Furious roars into cinemas with Vin Diesel's black Dodge Charger, starting a giant car-chase franchise."
 ],
 "h": "Microsoft launches Windows XP.",
-"r": "32x50+81=2081",
-"e": "2001: 9/11 (Sep), the iPod (Oct), Windows XP (Oct), the first Harry Potter film (Nov), Kylie everywhere."
+"r": "In the mystery year, Dad and his son Sam have ages that add up to 85. Dad is 29 years older and was born in 1944. What year is it?",
+"rw": "Dad is 57 and Sam is 28 (57 + 28 = 85). So 1944 + 57 = 2001.",
+"e": "2001: the first space tourist, Dennis Tito (Apr), The Fast and the Furious (Jun), the iPod (Oct), Windows XP (Oct), the first Harry Potter film (Nov)."
 },
 {
 "y": 2011,
@@ -1633,7 +1670,8 @@ const GAME = [
 "MS Dhoni hits a six to win the Cricket World Cup for India in Mumbai, and the whole country parties all night."
 ],
 "h": "Prince William marries Kate Middleton.",
-"r": "42x46+19=2017",
+"r": "Auntie Priya was born in 1980. 14 years before the mystery year, Priya's age was exactly half of what it will be 3 years after it. What year is it?",
+"rw": "Priya is 31: 14 years earlier 17, 3 years later 34. So 1980 + 31 = 2011.",
 "e": "2011: the Christchurch earthquake (Feb), Japan's earthquake (Mar), India's World Cup (Apr), Siri (Oct). William married Kate (Apr)."
 }
 ];
@@ -1668,22 +1706,6 @@ const CATS={world:['🌍','World'],aus:['🇦🇺','Australia'],tech:['💻','Te
 const catTag=c=>CATS[c]?`<span class="cat cat-${c}">${CATS[c][0]} ${CATS[c][1]}</span>`:'';
 const esc = s => String(s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 
-// Clue 5: draw a sum like 45x44+39=2018 as matchsticks (seven-segment digits).
-const SEGXY=[[3,1,17,1],[19,3,19,17],[19,21,19,35],[3,37,17,37],[1,21,1,35],[1,3,1,17],[3,19,17,19]];
-const DIG={0:[0,1,2,3,4,5],1:[1,2],2:[0,1,6,4,3],3:[0,1,6,2,3],4:[5,6,1,2],5:[0,5,6,2,3],6:[0,5,6,4,3,2],7:[0,1,2],8:[0,1,2,3,4,5,6],9:[0,1,2,3,5,6]};
-const OPXY={'+':[[2,19,18,19],[10,11,10,27]],'-':[[2,19,18,19]],'x':[[4,12,16,26],[16,12,4,26]],'=':[[2,14,18,14],[2,24,18,24]]};
-function matchSVG(s){
-  let x=2, out='';
-  const stick=(l,dx)=>`<line x1="${l[0]+dx}" y1="${l[1]}" x2="${l[2]+dx}" y2="${l[3]}" stroke="#d9a55b" stroke-width="3" stroke-linecap="round"/><circle cx="${l[2]+dx}" cy="${l[3]}" r="2.6" fill="#c0392b"/>`;
-  for(const ch of s){
-    const lines = ch in DIG ? DIG[ch].map(k=>SEGXY[k]) : (OPXY[ch]||[]);
-    const one = ch==='1';                       // a lone "1" sits snug against its neighbours
-    out += lines.map(l=>stick(l,one?x-12:x)).join('');
-    x += one ? 15 : ch in DIG ? 27 : 25;
-  }
-  return `<svg class="sticks" viewBox="0 -2 ${x} 42" role="img" aria-label="Matchstick sum">${out}</svg>`;
-}
-
 function mediaHTML(m, k){
   const badge = m.t==='video' ? '<span class="badge">🔊 Sound clip</span><div class="play"><span>▶ Click to play with sound</span></div>' : m.t==='gif' ? '<span class="badge">GIF</span>' : '';
   const inner = m.t==='video'
@@ -1704,7 +1726,7 @@ function buildSlides(){
         <li><b>👆 Add players first:</b> use <b>＋ Add Player</b> on the score card above and type each name. Any number of players fits.</li>
         <li><b>🗞 Top headlines only:</b> world news, tech &amp; IT, sport, science and entertainment that made front pages around the globe.</li>
         <li><b>📷 Exhibits:</b> each round has four numbered exhibits, some with a 🔊 video clip. Click any exhibit to enlarge or play it (turn your speakers up!).</li>
-        <li><b>📰 Clues:</b> all five clues are on show from the start. Clue 1 goes with Exhibit 1, clue 2 with Exhibit 2, and so on. <b>Clue 5</b> has no exhibit: it's a 🔥 matchstick puzzle. Move one match to fix the sum, and the answer is the year.</li>
+        <li><b>📰 Clues:</b> all five clues are on show from the start. Clue 1 goes with Exhibit 1, clue 2 with Exhibit 2, and so on. <b>Clue 5</b> has no exhibit: it's a 🧮 age riddle. Work out the ages, and the mystery year is the answer.</li>
         <li><b>⏱ ${TIMER_SECONDS} seconds</b> per round. The timer starts when the round appears.</li>
         <li><b>💡 Hint</b> reveals the year's biggest headline, a story that isn't in any of the clues. <b>🗓 Reveal Year</b> stamps the answer, and tells the story behind it.</li>
         <li><b>Scoring:</b> the host gives points with the small + and − next to each name. Suggestion: 3 pts for the exact year (2 if you used the hint), 1 pt for ±1 year.</li>
@@ -1728,14 +1750,14 @@ function buildSlides(){
         <h2 class="qtitle">What <em>year</em> was this?</h2>
         <p class="qsub">Each numbered clue matches the exhibit with the same number. Everything happened in the same year.</p>
         <div class="wall" style="--n:${n}">${q.m.map(mediaHTML).join('')}</div>
-        <div class="clips">${q.c.map((c,k)=>`<div class="clip" data-clip="${k}"><span class="n">${k+1}</span><span>${catTag((q.m[k]||{}).cat)}${esc(c)}</span></div>`).join('')}<div class="clip riddle" data-clip="${q.c.length}"><span class="n">${q.c.length+1}</span><span><span class="cat cat-riddle">🔥 Matchstick puzzle</span>Move <b>one</b> matchstick to make this sum correct. The corrected answer is the year.</span>${matchSVG(q.r)}</div></div>
+        <div class="clips">${q.c.map((c,k)=>`<div class="clip" data-clip="${k}"><span class="n">${k+1}</span><span>${catTag((q.m[k]||{}).cat)}${esc(c)}</span></div>`).join('')}<div class="clip riddle" data-clip="${q.c.length}"><span class="n">${q.c.length+1}</span><span><span class="cat cat-riddle">🧮 Age riddle</span>${esc(q.r)}</span></div></div>
         <div class="actions">
           <button class="act hint" data-a="hint">💡 Hint</button>
           <button class="act answer" data-a="answer">🗓 Reveal Year</button>
           <span class="feedback" data-fb></span>
         </div>
         <div class="hintbox" data-hint>💡 <b>Headline of the year:</b> ${esc(q.h)}</div>
-        <div class="answerbox" data-ans><div class="stampyear">${q.y}</div><p>${esc(q.e)}</p></div>
+        <div class="answerbox" data-ans><div class="stampyear">${q.y}</div><p>${esc(q.e)}</p><p class="riddlehow">🧮 <b>Age riddle:</b> ${esc(q.rw)}</p></div>
       </div>`;
     stage.appendChild(s);
     s.querySelector('[data-a="hint"]').onclick=()=>s.querySelector('[data-hint]').classList.toggle('show');

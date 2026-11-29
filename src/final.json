@@ -97,10 +97,10 @@
    "Michael Jordan, Magic Johnson and the 'Dream Team' win basketball gold at the Barcelona Olympics.",
    "Australia and New Zealand host the Cricket World Cup; Imran Khan's Pakistan win the final at the MCG.",
    "Nokia's first mass-produced GSM mobile phone goes on sale, and the first-ever text message is sent.",
-   "Euro Disney opens its gates outside Paris."
+   "Whitney Houston and Kevin Costner star in The Bodyguard, and 'I Will Always Love You' tops the charts around the world."
   ],
   "h": "Fire tears through Windsor Castle in what the Queen calls her 'annus horribilis'.",
-  "e": "1992: the Cricket World Cup (Feb–Mar), Euro Disney opened (Apr), the Dream Team in Barcelona (Jul–Aug), the first text message (Dec). Windsor Castle burned (Nov)."
+  "e": "1992: the Cricket World Cup (Feb–Mar), The Bodyguard (Nov), the Dream Team in Barcelona (Jul–Aug), the first text message (Dec). Windsor Castle burned (Nov)."
  },
  {
   "y": 1993,
@@ -163,10 +163,10 @@
    "A huge earthquake devastates the Japanese city of Kobe.",
    "Sony's PlayStation goes on sale in America and Europe and changes video games for ever.",
    "Microsoft launches a new Windows with a brand-new 'Start' button.",
-   "Friends is TV's hottest show, and 'The Rachel' haircut is everywhere."
+   "Pierce Brosnan's first James Bond film, GoldenEye, opens with a record-breaking bungee jump off this Swiss dam."
   ],
   "h": "Toy Story becomes the first fully computer-animated feature film.",
-  "e": "1995: the Kobe earthquake (Jan), the PlayStation in the West (Sep), Windows 95 (Aug), Friends mania. Toy Story opened (Nov)."
+  "e": "1995: the Kobe earthquake (Jan), the PlayStation in the West (Sep), Windows 95 (Aug), GoldenEye (Nov). Toy Story opened (Nov)."
  },
  {
   "y": 1996,
@@ -297,10 +297,10 @@
    "The last total solar eclipse of the millennium sweeps across Europe, from Cornwall to Hungary. Listen to the crowd as day turns to night.",
    "Steve Waugh's Australians win the Cricket World Cup at Lord's.",
    "Governments and companies race to fix the 'Y2K bug' before midnight on New Year's Eve.",
-   "'...Baby One More Time' makes Britney Spears a superstar."
+   "Keanu Reeves dodges bullets in slow motion in The Matrix."
   ],
   "h": "The euro is launched as the new currency of 11 European countries.",
-  "e": "1999: the euro launched (Jan), Europe's total eclipse (Aug), Britney's breakthrough, Australia won the Cricket World Cup (Jun), Y2K preparations. Putin became acting president on 31 December."
+  "e": "1999: the euro launched (Jan), The Matrix (Mar), Europe's total eclipse (Aug), Australia won the Cricket World Cup (Jun), Y2K preparations. Putin became acting president on 31 December."
  },
  {
   "y": 2000,
@@ -339,11 +339,9 @@
   "y": 2001,
   "m": [
    {
-    "cat": "world",
-    "t": "video",
-    "local": "media/r11-1.mp4",
-    "localposter": "media/r11-1-poster.jpg",
-    "vol": -18.1
+    "cat": "space",
+    "t": "img",
+    "local": "media/r11-1.jpg"
    },
    {
     "cat": "ent",
@@ -362,13 +360,13 @@
    }
   ],
   "c": [
-   "A US president addresses the nation on the evening of the September 11 attacks.",
+   "The world's first space tourist pays $20 million for a week aboard the International Space Station.",
    "Harry Potter and the Philosopher's Stone, the first Harry Potter film, hits cinemas.",
    "Apple launches the iPod: '1,000 songs in your pocket'.",
-   "Kylie Minogue's 'Can't Get You Out of My Head' tops the charts around the world."
+   "The Fast and the Furious roars into cinemas with Vin Diesel's black Dodge Charger, starting a giant car-chase franchise."
   ],
   "h": "Microsoft launches Windows XP.",
-  "e": "2001: 9/11 (Sep), the iPod (Oct), Windows XP (Oct), the first Harry Potter film (Nov), Kylie everywhere."
+  "e": "2001: the first space tourist, Dennis Tito (Apr), The Fast and the Furious (Jun), the iPod (Oct), Windows XP (Oct), the first Harry Potter film (Nov)."
  },
  {
   "y": 2002,
@@ -501,12 +499,12 @@
   ],
   "c": [
    "Hurricane Katrina floods New Orleans and the Gulf Coast.",
-   "Live 8 concerts in ten cities, including Hyde Park, London, call on world leaders to end poverty.",
+   "Christian Bale's Batman Begins reboots Batman, with a tank-like new Batmobile, the Tumbler.",
    "Three former PayPal workers launch YouTube; its first video is 'Me at the zoo'.",
    "Star Wars: Revenge of the Sith completes the prequel trilogy."
   ],
   "h": "Prince Charles marries Camilla Parker Bowles.",
-  "e": "2005: YouTube's first video (Apr), Revenge of the Sith (May), Live 8 (Jul), Hurricane Katrina (Aug). Charles married Camilla (Apr)."
+  "e": "2005: YouTube's first video (Apr), Revenge of the Sith (May), Batman Begins (Jun), Hurricane Katrina (Aug). Charles married Camilla (Apr)."
  },
  {
   "y": 2006,
@@ -779,10 +777,10 @@
    "Hurricane Sandy batters the US East Coast.",
    "NASA's car-sized Curiosity rover lands on Mars by 'sky crane'.",
    "Facebook lists on the Nasdaq stock exchange, valued at over $100 billion, the biggest tech share sale ever.",
-   "'Gangnam Style' becomes the first YouTube video to reach a billion views."
+   "Daniel Craig's Skyfall becomes the first James Bond film to take $1 billion, and Adele sings the theme."
   ],
   "h": "Felix Baumgartner skydives from the edge of space and breaks the sound barrier.",
-  "e": "2012: Facebook's listing (May), Curiosity on Mars (Aug), Hurricane Sandy (Oct), Gangnam Style (Dec). Baumgartner's jump (Oct)."
+  "e": "2012: Facebook's listing (May), Curiosity on Mars (Aug), Skyfall (Oct), Hurricane Sandy (Oct). Baumgartner's jump (Oct)."
  },
  {
   "y": 2013,
@@ -874,20 +872,18 @@
    },
    {
     "cat": "ent",
-    "t": "video",
-    "local": "media/r26-4.mp4",
-    "localposter": "media/r26-4-poster.jpg",
-    "vol": -14.4
+    "t": "img",
+    "local": "media/r26-4.jpg"
    }
   ],
   "c": [
    "Germany beat Argentina in Rio to win the World Cup.",
    "The deadliest Ebola outbreak in history spreads across West Africa.",
    "Apple goes big with the iPhone 6 and 6 Plus, then 'Bendgate' follows.",
-   "Everyone is tipping ice water over their heads for the ALS Ice Bucket Challenge."
+   "Matthew McConaughey, Anne Hathaway and Jessica Chastain fly through a wormhole in Christopher Nolan's Interstellar."
   ],
   "h": "Malaysia Airlines flight MH370 vanishes.",
-  "e": "2014: MH370 (Mar), Ebola in West Africa, Germany's World Cup (Jul), the Ice Bucket Challenge (Aug), the iPhone 6 (Sep)."
+  "e": "2014: MH370 (Mar), Ebola in West Africa, Germany's World Cup (Jul), the iPhone 6 (Sep), Interstellar (Nov)."
  },
  {
   "y": 2015,
@@ -987,10 +983,10 @@
    "Bitcoin's price rockets from about $1,000 to nearly $20,000 in a single year.",
    "Roger Federer beats Rafael Nadal in an epic Australian Open final in Melbourne.",
    "Nintendo launches the Switch, a console you can take with you.",
-   "Luis Fonsi's 'Despacito' becomes the most-watched video ever on YouTube."
+   "Gal Gadot's Wonder Woman becomes the summer's superhero smash."
   ],
   "h": "The WannaCry ransomware attack locks computers in 150 countries, including Britain's NHS hospitals.",
-  "e": "2017: Federer–Nadal (Jan), the Switch (Mar), Despacito, Bitcoin's boom to nearly $20,000 (Dec). WannaCry (May)."
+  "e": "2017: Federer–Nadal (Jan), the Switch (Mar), Wonder Woman (Jun), Bitcoin's boom to nearly $20,000 (Dec). WannaCry (May)."
  },
  {
   "y": 2018,
@@ -1337,10 +1333,10 @@
    "Firefighting 'Super Scooper' planes battle the Palisades fire in Los Angeles.",
    "Thieves steal crown jewels from the Louvre in Paris in broad daylight, in just seven minutes.",
    "China's DeepSeek AI app stuns Silicon Valley.",
-   "Oasis reunite for their first tour in 16 years."
+   "James Gunn's Superman, starring David Corenswet, flies into cinemas."
   ],
   "h": "Microsoft shuts down Skype after 22 years.",
-  "e": "2025: the Palisades fire (Jan), DeepSeek (Jan), Oasis reunited (Jul), the Louvre heist (Oct). Skype shut down (May)."
+  "e": "2025: the Palisades fire (Jan), DeepSeek (Jan), Superman (Jul), the Louvre heist (Oct). Skype shut down (May)."
  },
  {
   "y": 2026,
@@ -1372,9 +1368,9 @@
    "Mexico City parties after a win at the first 48-team World Cup.",
    "Milan and Cortina d'Ampezzo host the Winter Olympics in Italy.",
    "Artemis II flies four astronauts around the Moon, the first crewed lunar trip in over 50 years.",
-   "Bad Bunny headlines the Super Bowl halftime show."
+   "Tom Holland's Spider-Man: Brand New Day becomes the year's biggest film."
   ],
   "h": "The United States celebrates its 250th birthday on the Fourth of July.",
-  "e": "2026: Bad Bunny's halftime show (Feb), the Milan–Cortina Winter Olympics (Feb), Artemis II (Apr), the 48-team World Cup (Jun–Jul)."
+  "e": "2026: the Milan–Cortina Winter Olympics (Feb), Artemis II (Apr), the 48-team World Cup (Jun–Jul), Spider-Man: Brand New Day (Jul)."
  }
 ]

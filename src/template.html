@@ -119,7 +119,7 @@
   .cat{display:inline-block;font-family:Inter,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-right:8px;vertical-align:2px;color:#fff}
   .cat-world{background:var(--teal)}.cat-aus{background:#1a7a3a}.cat-tech{background:#3b4a8c}.cat-ent{background:#9a3a7a}.cat-sport{background:#b5541c}.cat-science{background:#2f7d74}.cat-space{background:#24345e}.cat-royal{background:#6b3fa0}.cat-disaster{background:#8a2f2f}.cat-money{background:#3d6b2a}.cat-riddle{background:#b07d12}
   .clip.riddle{grid-column:1/-1;background:#fff4d6;border-left-color:var(--gold);align-items:center}
-  .clip.riddle .sticks{height:40px;width:auto;margin-left:auto;flex:none}
+  .riddlehow{font-size:.9em;opacity:.85;margin-top:4px}
   .clip.fresh{animation:stamp .4s ease}
   .clip .match{display:none;margin-left:8px;font-family:Inter,sans-serif;font-size:.78rem;font-weight:800;color:var(--red);white-space:nowrap}
   .clip .match .cat{margin:0 0 0 4px}
@@ -244,7 +244,7 @@
 /* =========================================================================
    QUESTIONS — every year is between 1990 and 2026.
    y: answer year · m: media clues (img / gif / video) · c: headline clues
-   h: hint (the year's biggest headline, not in any clue) · r: wrong matchstick sum (clue 5) · e: answer explanation
+   h: hint (the year's biggest headline, not in any clue) · r: age riddle (clue 5) · rw: its worked answer · e: answer explanation
    ========================================================================= */
 const GAME = /*__DATA__*/[];
 
@@ -278,22 +278,6 @@ const CATS={world:['🌍','World'],aus:['🇦🇺','Australia'],tech:['💻','Te
 const catTag=c=>CATS[c]?`<span class="cat cat-${c}">${CATS[c][0]} ${CATS[c][1]}</span>`:'';
 const esc = s => String(s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 
-// Clue 5: draw a sum like 45x44+39=2018 as matchsticks (seven-segment digits).
-const SEGXY=[[3,1,17,1],[19,3,19,17],[19,21,19,35],[3,37,17,37],[1,21,1,35],[1,3,1,17],[3,19,17,19]];
-const DIG={0:[0,1,2,3,4,5],1:[1,2],2:[0,1,6,4,3],3:[0,1,6,2,3],4:[5,6,1,2],5:[0,5,6,2,3],6:[0,5,6,4,3,2],7:[0,1,2],8:[0,1,2,3,4,5,6],9:[0,1,2,3,5,6]};
-const OPXY={'+':[[2,19,18,19],[10,11,10,27]],'-':[[2,19,18,19]],'x':[[4,12,16,26],[16,12,4,26]],'=':[[2,14,18,14],[2,24,18,24]]};
-function matchSVG(s){
-  let x=2, out='';
-  const stick=(l,dx)=>`<line x1="${l[0]+dx}" y1="${l[1]}" x2="${l[2]+dx}" y2="${l[3]}" stroke="#d9a55b" stroke-width="3" stroke-linecap="round"/><circle cx="${l[2]+dx}" cy="${l[3]}" r="2.6" fill="#c0392b"/>`;
-  for(const ch of s){
-    const lines = ch in DIG ? DIG[ch].map(k=>SEGXY[k]) : (OPXY[ch]||[]);
-    const one = ch==='1';                       // a lone "1" sits snug against its neighbours
-    out += lines.map(l=>stick(l,one?x-12:x)).join('');
-    x += one ? 15 : ch in DIG ? 27 : 25;
-  }
-  return `<svg class="sticks" viewBox="0 -2 ${x} 42" role="img" aria-label="Matchstick sum">${out}</svg>`;
-}
-
 function mediaHTML(m, k){
   const badge = m.t==='video' ? '<span class="badge">🔊 Sound clip</span><div class="play"><span>▶ Click to play with sound</span></div>' : m.t==='gif' ? '<span class="badge">GIF</span>' : '';
   const inner = m.t==='video'
@@ -314,7 +298,7 @@ function buildSlides(){
         <li><b>👆 Add players first:</b> use <b>＋ Add Player</b> on the score card above and type each name. Any number of players fits.</li>
         <li><b>🗞 Top headlines only:</b> world news, tech &amp; IT, sport, science and entertainment that made front pages around the globe.</li>
         <li><b>📷 Exhibits:</b> each round has four numbered exhibits, some with a 🔊 video clip. Click any exhibit to enlarge or play it (turn your speakers up!).</li>
-        <li><b>📰 Clues:</b> all five clues are on show from the start. Clue 1 goes with Exhibit 1, clue 2 with Exhibit 2, and so on. <b>Clue 5</b> has no exhibit: it's a 🔥 matchstick puzzle. Move one match to fix the sum, and the answer is the year.</li>
+        <li><b>📰 Clues:</b> all five clues are on show from the start. Clue 1 goes with Exhibit 1, clue 2 with Exhibit 2, and so on. <b>Clue 5</b> has no exhibit: it's a 🧮 age riddle. Work out the ages, and the mystery year is the answer.</li>
         <li><b>⏱ ${TIMER_SECONDS} seconds</b> per round. The timer starts when the round appears.</li>
         <li><b>💡 Hint</b> reveals the year's biggest headline, a story that isn't in any of the clues. <b>🗓 Reveal Year</b> stamps the answer, and tells the story behind it.</li>
         <li><b>Scoring:</b> the host gives points with the small + and − next to each name. Suggestion: 3 pts for the exact year (2 if you used the hint), 1 pt for ±1 year.</li>
@@ -338,14 +322,14 @@ function buildSlides(){
         <h2 class="qtitle">What <em>year</em> was this?</h2>
         <p class="qsub">Each numbered clue matches the exhibit with the same number. Everything happened in the same year.</p>
         <div class="wall" style="--n:${n}">${q.m.map(mediaHTML).join('')}</div>
-        <div class="clips">${q.c.map((c,k)=>`<div class="clip" data-clip="${k}"><span class="n">${k+1}</span><span>${catTag((q.m[k]||{}).cat)}${esc(c)}</span></div>`).join('')}<div class="clip riddle" data-clip="${q.c.length}"><span class="n">${q.c.length+1}</span><span><span class="cat cat-riddle">🔥 Matchstick puzzle</span>Move <b>one</b> matchstick to make this sum correct. The corrected answer is the year.</span>${matchSVG(q.r)}</div></div>
+        <div class="clips">${q.c.map((c,k)=>`<div class="clip" data-clip="${k}"><span class="n">${k+1}</span><span>${catTag((q.m[k]||{}).cat)}${esc(c)}</span></div>`).join('')}<div class="clip riddle" data-clip="${q.c.length}"><span class="n">${q.c.length+1}</span><span><span class="cat cat-riddle">🧮 Age riddle</span>${esc(q.r)}</span></div></div>
         <div class="actions">
           <button class="act hint" data-a="hint">💡 Hint</button>
           <button class="act answer" data-a="answer">🗓 Reveal Year</button>
           <span class="feedback" data-fb></span>
         </div>
         <div class="hintbox" data-hint>💡 <b>Headline of the year:</b> ${esc(q.h)}</div>
-        <div class="answerbox" data-ans><div class="stampyear">${q.y}</div><p>${esc(q.e)}</p></div>
+        <div class="answerbox" data-ans><div class="stampyear">${q.y}</div><p>${esc(q.e)}</p><p class="riddlehow">🧮 <b>Age riddle:</b> ${esc(q.rw)}</p></div>
       </div>`;
     stage.appendChild(s);
     s.querySelector('[data-a="hint"]').onclick=()=>s.querySelector('[data-hint]').classList.toggle('show');
